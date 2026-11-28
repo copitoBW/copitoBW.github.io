@@ -2,26 +2,46 @@
   "categories": [
     {
       "id": "ramen",
-      "name": { "en": "Ramen", "ja": "ラーメン", "es": "Ramen" }
+      "name": {
+        "en": "Ramen",
+        "ja": "ラーメン",
+        "es": "Ramen"
+      }
     },
     {
       "id": "japanese",
-      "name": { "en": "Japanese", "ja": "和食", "es": "Japonesa" }
+      "name": {
+        "en": "Japanese",
+        "ja": "和食",
+        "es": "Japonesa"
+      }
     },
     {
       "id": "sweets",
-      "name": { "en": "Sweets & Cafés", "ja": "スイーツ・カフェ", "es": "Dulces y cafés" }
+      "name": {
+        "en": "Sweets & Cafés",
+        "ja": "スイーツ・カフェ",
+        "es": "Dulces y cafés"
+      }
     },
     {
       "id": "world",
-      "name": { "en": "World Food", "ja": "世界の料理", "es": "Comida del mundo" }
+      "name": {
+        "en": "World Food",
+        "ja": "世界の料理",
+        "es": "Comida del mundo"
+      }
     }
   ],
   "entries": [
     {
       "id": "mutekiya-ikebukuro",
       "category": "ramen",
-      "style": { "en": "Tonkotsu", "ja": "豚骨", "es": "Tonkotsu" },
+      "style": {
+        "en": "Tonkotsu",
+        "ja": "豚骨",
+        "es": "Tonkotsu"
+      },
       "shop": {
         "en": "Mutekiya",
         "ja": "麺創房 無敵家",
@@ -50,9 +70,21 @@
         "es": "Local muy popular de solo barra cerca de la salida este de Ikebukuro; suele haber fila por la noche, pero avanza bien."
       },
       "perks": [
-        { "en": "Free fresh garlic & press", "ja": "生にんにく＆クラッシャー無料", "es": "Ajo fresco y prensador gratis" },
-        { "en": "Free jasmine tea concentrate", "ja": "濃縮ジャスミン茶無料", "es": "Concentrado de té de jazmín gratis" },
-        { "en": "Free pickled greens (takana)", "ja": "激辛高菜無料", "es": "Takana encurtida gratis" }
+        {
+          "en": "Free fresh garlic & press",
+          "ja": "生にんにく＆クラッシャー無料",
+          "es": "Ajo fresco y prensador gratis"
+        },
+        {
+          "en": "Free jasmine tea concentrate",
+          "ja": "濃縮ジャスミン茶無料",
+          "es": "Concentrado de té de jazmín gratis"
+        },
+        {
+          "en": "Free pickled greens (takana)",
+          "ja": "激辛高菜無料",
+          "es": "Takana encurtida gratis"
+        }
       ],
       "photos": [
         {
@@ -69,7 +101,11 @@
     {
       "id": "ramen-torisetsu-shinyurigaoka",
       "category": "ramen",
-      "style": { "en": "Chicken Paitan", "ja": "鶏白湯", "es": "Paitan de pollo" },
+      "style": {
+        "en": "Chicken Paitan",
+        "ja": "鶏白湯",
+        "es": "Paitan de pollo"
+      },
       "shop": {
         "en": "Ramen Factory Torisetsu",
         "ja": "ラーメンファクトリー トリセツ",
@@ -113,7 +149,11 @@
     {
       "id": "yamashita-honki-udon-odaiba",
       "category": "japanese",
-      "style": { "en": "Udon", "ja": "うどん", "es": "Udon" },
+      "style": {
+        "en": "Udon",
+        "ja": "うどん",
+        "es": "Udon"
+      },
       "shop": {
         "en": "Yamashita Honki Udon",
         "ja": "山下本気うどん",
@@ -142,7 +182,11 @@
         "es": "Dentro de DECKS Tokyo Beach, muy cómodo para parar mientras recorres Odaiba."
       },
       "perks": [
-        { "en": "Large portion often free", "ja": "麺大盛り無料サービスあり", "es": "Porción grande gratis en muchos platos" }
+        {
+          "en": "Large portion often free",
+          "ja": "麺大盛り無料サービスあり",
+          "es": "Porción grande gratis en muchos platos"
+        }
       ],
       "photos": [
         {
@@ -159,11 +203,15 @@
     {
       "id": "harajuku-matcha-crepe",
       "category": "sweets",
-      "style": { "en": "Crêpe", "ja": "クレープ", "es": "Crepe" },
+      "style": {
+        "en": "Crêpe",
+        "ja": "クレープ",
+        "es": "Crepe"
+      },
       "shop": {
-        "en": "Harajuku Crêpe Stand",
-        "ja": "原宿クレープスタンド",
-        "es": "Puesto de crepes en Harajuku"
+        "en": "Asakusa Chaya Tabanenoshi",
+        "ja": "浅草茶屋 たばねのし",
+        "es": "Asakusa Chaya Tabanenoshi"
       },
       "dish": {
         "en": "Matcha Brûlée Crêpe",
@@ -171,9 +219,9 @@
         "es": "Crepe brûlée de matcha"
       },
       "area": {
-        "en": "Harajuku, Tokyo",
-        "ja": "東京・原宿",
-        "es": "Harajuku, Tokio"
+        "en": "WITH HARAJUKU, Harajuku",
+        "ja": "原宿・WITH HARAJUKU",
+        "es": "WITH HARAJUKU, Harajuku"
       },
       "date": "2026-07-19",
       "mapsUrl": "",
@@ -206,13 +254,26 @@
             "ja": "表面の砂糖をバーナーで炙るところ",
             "es": "Caramelizando el azúcar con soplete"
           }
+        },
+        {
+          "src": "photos/tokyo/harajuku/2026-07-19/20260719_172934.jpg",
+          "thumb": "photos/tokyo/harajuku/2026-07-19/thumbs/20260719_172934.jpg",
+          "caption": {
+            "en": "Crêpe selfie",
+            "ja": "クレープと自撮り",
+            "es": "Selfie con el crepe"
+          }
         }
       ]
     },
     {
       "id": "wangfujing-peking-duck",
       "category": "world",
-      "style": { "en": "Beijing Cuisine", "ja": "北京料理", "es": "Cocina pekinesa" },
+      "style": {
+        "en": "Beijing Cuisine",
+        "ja": "北京料理",
+        "es": "Cocina pekinesa"
+      },
       "shop": {
         "en": "Peking Duck Dinner, Wangfujing",
         "ja": "王府井の北京ダック店",
@@ -241,7 +302,11 @@
         "es": "El chef trae el pato entero y lo corta junto a la mesa."
       },
       "perks": [
-        { "en": "Tableside carving", "ja": "目の前でカッティング", "es": "Corte frente a la mesa" }
+        {
+          "en": "Tableside carving",
+          "ja": "目の前でカッティング",
+          "es": "Corte frente a la mesa"
+        }
       ],
       "photos": [
         {
@@ -270,6 +335,1050 @@
             "ja": "自分で巻いて食べる北京ダック",
             "es": "Armando mi propio rollito de pato"
           }
+        }
+      ]
+    },
+    {
+      "id": "athome-cafe-akihabara",
+      "category": "sweets",
+      "style": {
+        "en": "Maid café",
+        "ja": "メイドカフェ",
+        "es": "Maid café"
+      },
+      "shop": {
+        "en": "@home cafe",
+        "ja": "@ほぉ〜むカフェ",
+        "es": "@home cafe"
+      },
+      "dish": {
+        "en": "Maid café dinner",
+        "ja": "メイドカフェのディナー",
+        "es": "Cena en un maid café"
+      },
+      "area": {
+        "en": "Akihabara, Tokyo",
+        "ja": "東京・秋葉原",
+        "es": "Akihabara, Tokio"
+      },
+      "date": "2024-10-27",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Dinner with a souvenir cheki, then a “Welcome home” dessert.",
+        "ja": "おみやげのチェキ付きのディナーと、「おかえりなさいませ」のデザート。",
+        "es": "Cena con una cheki de recuerdo y luego un postre de “Welcome home”."
+      },
+      "placeNote": {
+        "en": "My first maid café, decorated for Halloween.",
+        "ja": "はじめてのメイドカフェ。ハロウィンの飾りつけでした。",
+        "es": "Mi primer maid café, decorado para Halloween."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/akihabara/2024-10-27/20241027_181125.jpg",
+          "thumb": "photos/tokyo/akihabara/2024-10-27/thumbs/20241027_181125.jpg",
+          "caption": {
+            "en": "Dinner with a souvenir cheki",
+            "ja": "チェキ付きのごはん",
+            "es": "Cena con un cheki de recuerdo"
+          }
+        },
+        {
+          "src": "photos/tokyo/akihabara/2024-10-27/20241027_183520.jpg",
+          "thumb": "photos/tokyo/akihabara/2024-10-27/thumbs/20241027_183520.jpg",
+          "caption": {
+            "en": "“Welcome home” dessert",
+            "ja": "「おかえりなさい」デザート",
+            "es": "Postre de “bienvenido a casa”"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pokepark-kanto-treats",
+      "category": "sweets",
+      "style": {
+        "en": "Theme-park treats",
+        "ja": "テーマパークのおやつ",
+        "es": "Dulces de parque temático"
+      },
+      "shop": {
+        "en": "PokéPark Kanto",
+        "ja": "ポケパーク カントー",
+        "es": "PokéPark Kanto"
+      },
+      "dish": {
+        "en": "Pokémon desserts",
+        "ja": "ポケモンのデザート",
+        "es": "Postres de Pokémon"
+      },
+      "area": {
+        "en": "Yomiuriland, Tokyo",
+        "ja": "東京・よみうりランド",
+        "es": "Yomiuriland, Tokio"
+      },
+      "date": "2026-08-01",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "A Bulbasaur melon float and a Charmander dessert.",
+        "ja": "フシギダネのメロンフロートと、ヒトカゲのデザート。",
+        "es": "Un melon float de Bulbasaur y un postre de Charmander."
+      },
+      "placeNote": {
+        "en": "A snack break during an afternoon at the Pokémon park inside Yomiuriland.",
+        "ja": "よみうりランドの中にあるポケモンのパークで過ごした午後の、おやつ休憩。",
+        "es": "Una pausa para la merienda en una tarde en el parque de Pokémon dentro de Yomiuriland."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/pokepark-kanto/2026-08-01/20260801_163151.jpg",
+          "thumb": "photos/tokyo/pokepark-kanto/2026-08-01/thumbs/20260801_163151.jpg",
+          "caption": {
+            "en": "Bulbasaur melon float",
+            "ja": "フシギダネのメロンフロート",
+            "es": "Flotante de melón de Bulbasaur"
+          }
+        },
+        {
+          "src": "photos/tokyo/pokepark-kanto/2026-08-01/20260801_163210.jpg",
+          "thumb": "photos/tokyo/pokepark-kanto/2026-08-01/thumbs/20260801_163210.jpg",
+          "caption": {
+            "en": "Charmander dessert",
+            "ja": "ヒトカゲのデザート",
+            "es": "Postre de Charmander"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rikuro-cheesecake-osaka",
+      "category": "sweets",
+      "style": {
+        "en": "Cheesecake",
+        "ja": "チーズケーキ",
+        "es": "Cheesecake"
+      },
+      "shop": {
+        "en": "Rikuro Ojisan no Mise",
+        "ja": "りくろーおじさんの店",
+        "es": "Rikuro Ojisan no Mise"
+      },
+      "dish": {
+        "en": "Fresh-baked cheesecake",
+        "ja": "焼きたてチーズケーキ",
+        "es": "Cheesecake recién horneado"
+      },
+      "area": {
+        "en": "Shinsaibashi, Osaka",
+        "ja": "大阪・心斎橋",
+        "es": "Shinsaibashi, Osaka"
+      },
+      "date": "2026-05-16",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Osaka's famous jiggly cheesecakes, straight out of the oven.",
+        "ja": "大阪名物、焼きたてのふわふわチーズケーキ。",
+        "es": "Los famosos cheesecakes esponjosos de Osaka, recién salidos del horno."
+      },
+      "placeNote": {
+        "en": "There was a line outside the shop.",
+        "ja": "店の外には行列ができていました。",
+        "es": "Había cola afuera de la tienda."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/osaka/shinsaibashi/2026-05-16/20260516_174135.jpg",
+          "thumb": "photos/osaka/shinsaibashi/2026-05-16/thumbs/20260516_174135.jpg",
+          "caption": {
+            "en": "Fresh-baked cheesecakes",
+            "ja": "焼きたてチーズケーキ",
+            "es": "Tartas de queso recién horneadas"
+          }
+        },
+        {
+          "src": "photos/osaka/shinsaibashi/2026-05-16/20260516_171924.jpg",
+          "thumb": "photos/osaka/shinsaibashi/2026-05-16/thumbs/20260516_171924.jpg",
+          "caption": {
+            "en": "The line at Rikuro's cheesecake",
+            "ja": "りくろーおじさんの店の行列",
+            "es": "La fila de la tarta de queso de Rikuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nakatanidou-nara",
+      "category": "sweets",
+      "style": {
+        "en": "Mochi",
+        "ja": "餅",
+        "es": "Mochi"
+      },
+      "shop": {
+        "en": "Nakatanidou",
+        "ja": "中谷堂",
+        "es": "Nakatanidou"
+      },
+      "dish": {
+        "en": "Yomogi mochi",
+        "ja": "よもぎ餅",
+        "es": "Mochi de yomogi"
+      },
+      "area": {
+        "en": "Nara",
+        "ja": "奈良",
+        "es": "Nara"
+      },
+      "date": "2026-05-16",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Fresh yomogi mochi, still warm.",
+        "ja": "つきたてのよもぎ餅。",
+        "es": "Mochi de yomogi recién hecho."
+      },
+      "placeNote": {
+        "en": "The shop famous for pounding its mochi at high speed, a short walk from Nara Park.",
+        "ja": "高速餅つきで有名なお店。奈良公園から歩いてすぐ。",
+        "es": "La tienda famosa por machacar el mochi a toda velocidad, a pocos pasos del parque de Nara."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/nara/nakatanidou/2026-05-16/20260516_125244.jpg",
+          "thumb": "photos/nara/nakatanidou/2026-05-16/thumbs/20260516_125244.jpg",
+          "caption": {
+            "en": "Fresh yomogi mochi",
+            "ja": "つきたてのよもぎ餅",
+            "es": "Mochi de yomogi recién hecho"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yokohama-chinatown-2023",
+      "category": "world",
+      "style": {
+        "en": "Chinese street food",
+        "ja": "中華の食べ歩き",
+        "es": "Comida callejera china"
+      },
+      "shop": {
+        "en": "Yokohama Chinatown",
+        "ja": "横浜中華街",
+        "es": "Barrio chino de Yokohama"
+      },
+      "dish": {
+        "en": "Street-food crawl",
+        "ja": "食べ歩き",
+        "es": "Ruta de comida callejera"
+      },
+      "area": {
+        "en": "Yokohama, Kanagawa",
+        "ja": "神奈川・横浜",
+        "es": "Yokohama, Kanagawa"
+      },
+      "date": "2023-01-22",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Pan-fried xiaolongbao, a panda bun and a strawberry candy skewer.",
+        "ja": "焼き小籠包、パンダまん、そしていちご飴。",
+        "es": "Xiaolongbao a la plancha, un pan de panda y una brocheta de fresas confitadas."
+      },
+      "placeNote": {
+        "en": "An evening walk through Chinatown, eating along the way.",
+        "ja": "夜の中華街を食べ歩き。",
+        "es": "Un paseo de noche por el barrio chino, comiendo por el camino."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/kanagawa/yokohama-chinatown/2023-01-22/20230122_184426.jpg",
+          "thumb": "photos/kanagawa/yokohama-chinatown/2023-01-22/thumbs/20230122_184426.jpg",
+          "caption": {
+            "en": "Pan-fried xiaolongbao",
+            "ja": "焼き小籠包",
+            "es": "Xiaolongbao a la plancha"
+          }
+        },
+        {
+          "src": "photos/kanagawa/yokohama-chinatown/2023-01-22/20230122_190216.jpg",
+          "thumb": "photos/kanagawa/yokohama-chinatown/2023-01-22/thumbs/20230122_190216.jpg",
+          "caption": {
+            "en": "Panda bun",
+            "ja": "パンダまん",
+            "es": "Pan de panda"
+          }
+        },
+        {
+          "src": "photos/kanagawa/yokohama-chinatown/2023-01-22/20230122_201950.jpg",
+          "thumb": "photos/kanagawa/yokohama-chinatown/2023-01-22/thumbs/20230122_201950.jpg",
+          "caption": {
+            "en": "Strawberry candy and a gate",
+            "ja": "いちご飴と門",
+            "es": "Fresas caramelizadas y un arco"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kagetsudo-asakusa",
+      "category": "sweets",
+      "style": {
+        "en": "Melon pan",
+        "ja": "メロンパン",
+        "es": "Melon pan"
+      },
+      "shop": {
+        "en": "Asakusa Kagetsudō",
+        "ja": "浅草花月堂",
+        "es": "Asakusa Kagetsudō"
+      },
+      "dish": {
+        "en": "Melon pan with ice cream",
+        "ja": "アイス入りメロンパン",
+        "es": "Melon pan con helado"
+      },
+      "area": {
+        "en": "Asakusa, Tokyo",
+        "ja": "東京・浅草",
+        "es": "Asakusa, Tokio"
+      },
+      "date": "2026-08-06",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "The famous jumbo melon pan, with ice cream inside.",
+        "ja": "名物のジャンボメロンパンに、アイスをはさんで。",
+        "es": "El famoso melon pan gigante, con helado adentro."
+      },
+      "placeNote": {
+        "en": "",
+        "ja": "",
+        "es": ""
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/asakusa/2026-08-06/20260806_161003.jpg",
+          "thumb": "photos/tokyo/asakusa/2026-08-06/thumbs/20260806_161003.jpg",
+          "caption": {
+            "en": "The famous melon pan with ice cream",
+            "ja": "名物のメロンパンアイス",
+            "es": "El famoso melon pan con helado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "imo-pippi-asakusa",
+      "category": "sweets",
+      "style": {
+        "en": "Sweet potato",
+        "ja": "さつまいもスイーツ",
+        "es": "Camote"
+      },
+      "shop": {
+        "en": "Imo Pippi",
+        "ja": "芋ぴっぴ",
+        "es": "Imo Pippi"
+      },
+      "dish": {
+        "en": "Sweet potato crème brûlée",
+        "ja": "焼き芋ブリュレ",
+        "es": "Crème brûlée de camote"
+      },
+      "area": {
+        "en": "Asakusa, Tokyo",
+        "ja": "東京・浅草",
+        "es": "Asakusa, Tokio"
+      },
+      "date": "2026-08-06",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "A whole roasted sweet potato with a caramelised crème brûlée top.",
+        "ja": "まるごとの焼き芋に、パリッと焦がしたブリュレをのせて。",
+        "es": "Un camote asado entero con una capa de crème brûlée caramelizada encima."
+      },
+      "placeNote": {
+        "en": "The second sweet of the same afternoon in Asakusa, right after the melon pan.",
+        "ja": "メロンパンのすぐあと、同じ日の浅草で二つめのおやつ。",
+        "es": "El segundo dulce de esa misma tarde en Asakusa, justo después del melon pan."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/asakusa/2026-08-06/20260806_163704.jpg",
+          "thumb": "photos/tokyo/asakusa/2026-08-06/thumbs/20260806_163704.jpg",
+          "caption": {
+            "en": "Sweet potato crème brûlée from Imo Pippi",
+            "ja": "芋ぴっぴの焼き芋ブリュレ",
+            "es": "Crème brûlée de camote de Imo Pippi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "naruto-taiyaki-asakusa",
+      "category": "sweets",
+      "style": {
+        "en": "Taiyaki",
+        "ja": "たい焼き",
+        "es": "Taiyaki"
+      },
+      "shop": {
+        "en": "Naruto Taiyaki Honpo",
+        "ja": "鳴門鯛焼本舗",
+        "es": "Naruto Taiyaki Honpo"
+      },
+      "dish": {
+        "en": "Taiyaki",
+        "ja": "たい焼き",
+        "es": "Taiyaki"
+      },
+      "area": {
+        "en": "Asakusa, Tokyo",
+        "ja": "東京・浅草",
+        "es": "Asakusa, Tokio"
+      },
+      "date": "2023-01-14",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "A warm fish-shaped taiyaki on a cold January night in Asakusa.",
+        "ja": "1月の寒い夜の浅草で、あたたかいたい焼き。",
+        "es": "Un taiyaki calientito en forma de pez, en una noche fría de enero en Asakusa."
+      },
+      "placeNote": {
+        "en": "",
+        "ja": "",
+        "es": ""
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/asakusa/2023-01-14/20230114_220652.jpg",
+          "thumb": "photos/tokyo/asakusa/2023-01-14/thumbs/20230114_220652.jpg",
+          "caption": {
+            "en": "Taiyaki",
+            "ja": "たい焼き",
+            "es": "Taiyaki"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nakamise-sweet-potato",
+      "category": "sweets",
+      "style": {
+        "en": "Sweet potato",
+        "ja": "さつまいもスイーツ",
+        "es": "Camote"
+      },
+      "shop": {
+        "en": "A stall near Nakamise",
+        "ja": "仲見世近くのお店",
+        "es": "Un puesto cerca de Nakamise"
+      },
+      "dish": {
+        "en": "Candied sweet potato",
+        "ja": "大学芋",
+        "es": "Camote confitado"
+      },
+      "area": {
+        "en": "Asakusa, Tokyo",
+        "ja": "東京・浅草",
+        "es": "Asakusa, Tokio"
+      },
+      "date": "2025-02-18",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Candied sweet potato with sesame seeds, on a stick.",
+        "ja": "ごまをまぶした大学芋を串で。",
+        "es": "Camote confitado con ajonjolí, en palito."
+      },
+      "placeNote": {
+        "en": "Somewhere around Nakamise-dōri; I don't remember the shop.",
+        "ja": "仲見世通りのあたりのお店。名前は覚えていません。",
+        "es": "En algún lugar cerca de Nakamise-dōri; no recuerdo la tienda."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/asakusa/2025-02-18/20250218_153929.jpg",
+          "thumb": "photos/tokyo/asakusa/2025-02-18/thumbs/20250218_153929.jpg",
+          "caption": {
+            "en": "Candied sweet potato",
+            "ja": "大学芋",
+            "es": "Camote caramelizado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "marugame-seimen-akihabara",
+      "category": "japanese",
+      "style": {
+        "en": "Udon",
+        "ja": "うどん",
+        "es": "Udon"
+      },
+      "shop": {
+        "en": "Marugame Seimen",
+        "ja": "丸亀製麺",
+        "es": "Marugame Seimen"
+      },
+      "dish": {
+        "en": "Kitsune udon",
+        "ja": "きつねうどん",
+        "es": "Udon kitsune"
+      },
+      "area": {
+        "en": "Akihabara, Tokyo",
+        "ja": "東京・秋葉原",
+        "es": "Akihabara, Tokio"
+      },
+      "date": "2023-01-21",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Kitsune udon with tempura on the side. The kitsune already had a bite missing by the time I took the photo.",
+        "ja": "天ぷらを添えたきつねうどん。写真を撮る前に、きつねをもうひと口かじっていました。",
+        "es": "Udon kitsune con tempura al costado. Cuando tomé la foto, el kitsune ya tenía una mordida."
+      },
+      "placeNote": {
+        "en": "Inside atre, at Akihabara Station.",
+        "ja": "秋葉原駅のアトレの中。",
+        "es": "Dentro de atre, en la estación de Akihabara."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/akihabara/2023-01-21/20230121_134602.jpg",
+          "thumb": "photos/tokyo/akihabara/2023-01-21/thumbs/20230121_134602.jpg",
+          "caption": {
+            "en": "Kitsune udon (the kitsune already had a bite missing)",
+            "ja": "きつねうどん（撮る前にお揚げをひと口…）",
+            "es": "Kitsune udon (al kitsune ya le faltaba un mordisco)"
+          }
+        },
+        {
+          "src": "photos/tokyo/akihabara/2023-01-21/20230121_134837.jpg",
+          "thumb": "photos/tokyo/akihabara/2023-01-21/thumbs/20230121_134837.jpg",
+          "caption": {
+            "en": "Udon time at atre",
+            "ja": "アトレでうどん",
+            "es": "Hora del udon en atre"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nanakafe-harajuku",
+      "category": "sweets",
+      "style": {
+        "en": "Dango",
+        "ja": "団子",
+        "es": "Dango"
+      },
+      "shop": {
+        "en": "Nanakafe",
+        "ja": "ななかふぇ",
+        "es": "Nanakafe"
+      },
+      "dish": {
+        "en": "Grilled dango",
+        "ja": "焼き団子",
+        "es": "Dango a la parrilla"
+      },
+      "area": {
+        "en": "Harajuku, Tokyo",
+        "ja": "東京・原宿",
+        "es": "Harajuku, Tokio"
+      },
+      "date": "2026-07-19",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Grilled dango on a stick, eaten while walking.",
+        "ja": "焼き団子を食べ歩き。",
+        "es": "Dango a la parrilla en palito, para comer caminando."
+      },
+      "placeNote": {
+        "en": "Right after the matcha crêpe, the same afternoon.",
+        "ja": "同じ日の午後、抹茶クレープのすぐあとに。",
+        "es": "Justo después del crêpe de matcha, esa misma tarde."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/harajuku/2026-07-19/20260719_174800.jpg",
+          "thumb": "photos/tokyo/harajuku/2026-07-19/thumbs/20260719_174800.jpg",
+          "caption": {
+            "en": "Dango in Harajuku",
+            "ja": "原宿でお団子",
+            "es": "Dango en Harajuku"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gamaro-gangjung-takeshita",
+      "category": "world",
+      "style": {
+        "en": "Korean street food",
+        "ja": "韓国の屋台グルメ",
+        "es": "Comida callejera coreana"
+      },
+      "shop": {
+        "en": "Gamaro GangJung",
+        "ja": "カマロカンジョン",
+        "es": "Gamaro GangJung"
+      },
+      "dish": {
+        "en": "Korean cheese hotdog",
+        "ja": "チーズハットグ",
+        "es": "Hot dog coreano de queso"
+      },
+      "area": {
+        "en": "Takeshita Street, Harajuku",
+        "ja": "原宿・竹下通り",
+        "es": "Calle Takeshita, Harajuku"
+      },
+      "date": "2025-02-15",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "A Korean cheese hotdog (hattogu): a stick of mozzarella in a fried batter rolled in sugar, finished with ketchup and mustard.",
+        "ja": "韓国のチーズハットグ。串に刺したモッツァレラを揚げた生地で包んで砂糖をまぶし、ケチャップとマスタードをかけて。",
+        "es": "Un hot dog coreano de queso (hattogu): mozzarella en palito dentro de una masa frita pasada por azúcar, con kétchup y mostaza."
+      },
+      "placeNote": {
+        "en": "",
+        "ja": "",
+        "es": ""
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/harajuku/2025-02-15/20250215_195040.jpg",
+          "thumb": "photos/tokyo/harajuku/2025-02-15/thumbs/20250215_195040.jpg",
+          "caption": {
+            "en": "A cheese hotdog on Takeshita Street",
+            "ja": "竹下通りでチーズハットグ",
+            "es": "Un hot dog de queso en la calle Takeshita"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shiawase-pancake-omotesando",
+      "category": "sweets",
+      "style": {
+        "en": "Soufflé pancakes",
+        "ja": "スフレパンケーキ",
+        "es": "Pancakes soufflé"
+      },
+      "shop": {
+        "en": "Shiawase no Pancake",
+        "ja": "幸せのパンケーキ",
+        "es": "Shiawase no Pancake"
+      },
+      "dish": {
+        "en": "Soufflé pancakes",
+        "ja": "スフレパンケーキ",
+        "es": "Pancakes soufflé"
+      },
+      "area": {
+        "en": "Omotesandō, Tokyo",
+        "ja": "東京・表参道",
+        "es": "Omotesandō, Tokio"
+      },
+      "date": "2026-10-10",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Three fluffy soufflé pancakes.",
+        "ja": "ふわふわのスフレパンケーキを3枚。",
+        "es": "Tres pancakes soufflé bien esponjosos."
+      },
+      "placeNote": {
+        "en": "",
+        "ja": "",
+        "es": ""
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/harajuku/2026-10-10/20261010_174805.jpg",
+          "thumb": "photos/tokyo/harajuku/2026-10-10/thumbs/20261010_174805.jpg",
+          "caption": {
+            "en": "Fluffy soufflé pancakes",
+            "ja": "ふわふわスフレパンケーキ",
+            "es": "Pancakes soufflé esponjosos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bakudanyaki-honpo-ikebukuro",
+      "category": "japanese",
+      "style": {
+        "en": "Takoyaki",
+        "ja": "たこ焼き",
+        "es": "Takoyaki"
+      },
+      "shop": {
+        "en": "Bakudanyaki Honpo",
+        "ja": "爆弾焼本舗",
+        "es": "Bakudanyaki Honpo"
+      },
+      "dish": {
+        "en": "Bakudan-yaki",
+        "ja": "爆弾焼",
+        "es": "Bakudan-yaki"
+      },
+      "area": {
+        "en": "Ikebukuro, Tokyo",
+        "ja": "東京・池袋",
+        "es": "Ikebukuro, Tokio"
+      },
+      "date": "2026-07-30",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Bakudan-yaki: one giant takoyaki, topped with bonito flakes.",
+        "ja": "爆弾焼：かつお節をのせた、特大のたこ焼き。",
+        "es": "Bakudan-yaki: un solo takoyaki gigante, cubierto de katsuobushi."
+      },
+      "placeNote": {
+        "en": "A snack at Sunshine City before going up to the rooftop aquarium.",
+        "ja": "サンシャインシティで、屋上の水族館に行く前のおやつ。",
+        "es": "Un bocadito en Sunshine City antes de subir al acuario de la azotea."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/sunshine-city/2026-07-30/20260730_164147.jpg",
+          "thumb": "photos/tokyo/sunshine-city/2026-07-30/thumbs/20260730_164147.jpg",
+          "caption": {
+            "en": "Bakudan-yaki, a giant takoyaki",
+            "ja": "ばくだん焼",
+            "es": "Bakudan-yaki, un takoyaki gigante"
+          }
+        }
+      ]
+    },
+    {
+      "id": "im-donut-minato-mirai",
+      "category": "sweets",
+      "style": {
+        "en": "Donut",
+        "ja": "ドーナツ",
+        "es": "Dona"
+      },
+      "shop": {
+        "en": "I'm donut?",
+        "ja": "I'm donut ?",
+        "es": "I'm donut?"
+      },
+      "dish": {
+        "en": "Chocolate-pistachio donut",
+        "ja": "チョコピスタチオのドーナツ",
+        "es": "Dona de chocolate y pistacho"
+      },
+      "area": {
+        "en": "Minato Mirai, Yokohama",
+        "ja": "横浜・みなとみらい",
+        "es": "Minato Mirai, Yokohama"
+      },
+      "date": "2026-07-25",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "A chocolate-pistachio donut.",
+        "ja": "チョコとピスタチオのドーナツ。",
+        "es": "Una dona de chocolate y pistacho."
+      },
+      "placeNote": {
+        "en": "A sweet stop on a rainy afternoon in Yokohama.",
+        "ja": "雨の横浜の午後に、甘いひと休み。",
+        "es": "Una pausa dulce en una tarde de lluvia en Yokohama."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/kanagawa/minato-mirai/2026-07-25/20260725_171414.jpg",
+          "thumb": "photos/kanagawa/minato-mirai/2026-07-25/thumbs/20260725_171414.jpg",
+          "caption": {
+            "en": "A chocolate-pistachio donut",
+            "ja": "チョコとピスタチオのドーナツ",
+            "es": "Una dona de chocolate y pistacho"
+          }
+        }
+      ]
+    },
+    {
+      "id": "okaru-okonomiyaki-osaka",
+      "category": "japanese",
+      "style": {
+        "en": "Okonomiyaki",
+        "ja": "お好み焼き",
+        "es": "Okonomiyaki"
+      },
+      "shop": {
+        "en": "Okonomiyaki Okaru",
+        "ja": "お好み焼 おかる",
+        "es": "Okonomiyaki Okaru"
+      },
+      "dish": {
+        "en": "“Osaka” okonomiyaki",
+        "ja": "「OSAKA」お好み焼き",
+        "es": "Okonomiyaki “Osaka”"
+      },
+      "area": {
+        "en": "Sennichimae, Osaka",
+        "ja": "大阪・千日前",
+        "es": "Sennichimae, Osaka"
+      },
+      "date": "2026-05-16",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Cooked on the griddle at the table, then finished with a mayonnaise drawing that spells OSAKA.",
+        "ja": "目の前の鉄板で焼いて、最後にマヨネーズで「OSAKA」の絵を描いてくれました。",
+        "es": "Hecho en la plancha de la mesa y terminado con un dibujo de mayonesa que dice OSAKA."
+      },
+      "placeNote": {
+        "en": "Dinner on the Sennichimae side, near Hōzen-ji Yokochō, after sunset in Dōtonbori.",
+        "ja": "夕暮れの道頓堀のあと、法善寺横丁近くの千日前側で晩ごはん。",
+        "es": "Cena del lado de Sennichimae, cerca de Hōzen-ji Yokochō, después del atardecer en Dōtonbori."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/osaka/dotonbori/2026-05-16/20260516_194000.jpg",
+          "thumb": "photos/osaka/dotonbori/2026-05-16/thumbs/20260516_194000.jpg",
+          "caption": {
+            "en": "“Osaka” okonomiyaki",
+            "ja": "「OSAKA」のお好み焼き",
+            "es": "Okonomiyaki con “Osaka” escrito"
+          }
+        },
+        {
+          "src": "photos/osaka/dotonbori/2026-05-16/20260516_192955.jpg",
+          "thumb": "photos/osaka/dotonbori/2026-05-16/thumbs/20260516_192955.jpg",
+          "caption": {
+            "en": "Okonomiyaki on the grill",
+            "ja": "鉄板のお好み焼き",
+            "es": "Okonomiyaki en la plancha"
+          }
+        }
+      ]
+    },
+    {
+      "id": "strawberry-mania-dotonbori",
+      "category": "sweets",
+      "style": {
+        "en": "Soft-serve",
+        "ja": "ソフトクリーム",
+        "es": "Helado suave"
+      },
+      "shop": {
+        "en": "Strawberry Mania",
+        "ja": "ストロベリーマニア",
+        "es": "Strawberry Mania"
+      },
+      "dish": {
+        "en": "Strawberry soft-serve",
+        "ja": "いちごのソフトクリーム",
+        "es": "Helado de fresa"
+      },
+      "area": {
+        "en": "Dōtonbori, Osaka",
+        "ja": "大阪・道頓堀",
+        "es": "Dōtonbori, Osaka"
+      },
+      "date": "2026-05-16",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Strawberry soft-serve for dessert.",
+        "ja": "デザートにいちごのソフトクリーム。",
+        "es": "Helado suave de fresa de postre."
+      },
+      "placeNote": {
+        "en": "Right after the okonomiyaki, the same night.",
+        "ja": "同じ夜、お好み焼きのあとに。",
+        "es": "Justo después del okonomiyaki, esa misma noche."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/osaka/dotonbori/2026-05-16/20260516_204330.jpg",
+          "thumb": "photos/osaka/dotonbori/2026-05-16/thumbs/20260516_204330.jpg",
+          "caption": {
+            "en": "Strawberry soft-serve",
+            "ja": "いちごソフト",
+            "es": "Helado de fresa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kushikatsu-daruma-shinsekai",
+      "category": "japanese",
+      "style": {
+        "en": "Kushikatsu",
+        "ja": "串カツ",
+        "es": "Kushikatsu"
+      },
+      "shop": {
+        "en": "Kushikatsu Daruma",
+        "ja": "串かつだるま",
+        "es": "Kushikatsu Daruma"
+      },
+      "dish": {
+        "en": "Kushikatsu lunch",
+        "ja": "串カツのランチ",
+        "es": "Almuerzo de kushikatsu"
+      },
+      "area": {
+        "en": "Shinsekai, Osaka",
+        "ja": "大阪・新世界",
+        "es": "Shinsekai, Osaka"
+      },
+      "date": "2026-05-17",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Deep-fried skewers with the shared sauce. No double-dipping!",
+        "ja": "共用ソースでいただく串カツ。二度づけ禁止！",
+        "es": "Brochetas fritas con la salsa compartida. ¡Prohibido mojar dos veces!"
+      },
+      "placeNote": {
+        "en": "Lunch in Shinsekai, near Tsūtenkaku.",
+        "ja": "通天閣のそば、新世界でランチ。",
+        "es": "Almuerzo en Shinsekai, cerca de Tsūtenkaku."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/osaka/shinsekai/2026-05-17/20260517_124451.jpg",
+          "thumb": "photos/osaka/shinsekai/2026-05-17/thumbs/20260517_124451.jpg",
+          "caption": {
+            "en": "Kushikatsu lunch",
+            "ja": "串カツのランチ",
+            "es": "Almuerzo de kushikatsu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wanaka-sennichimae",
+      "category": "japanese",
+      "style": {
+        "en": "Takoyaki",
+        "ja": "たこ焼き",
+        "es": "Takoyaki"
+      },
+      "shop": {
+        "en": "Takoyaki Wanaka",
+        "ja": "たこ焼道楽 わなか",
+        "es": "Takoyaki Wanaka"
+      },
+      "dish": {
+        "en": "Takoyaki",
+        "ja": "たこ焼き",
+        "es": "Takoyaki"
+      },
+      "area": {
+        "en": "Sennichimae, Osaka",
+        "ja": "大阪・千日前",
+        "es": "Sennichimae, Osaka"
+      },
+      "date": "2026-05-17",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Takoyaki topped with green onion and bonito flakes.",
+        "ja": "ねぎとかつお節をたっぷりのせたたこ焼き。",
+        "es": "Takoyaki con cebollita china y katsuobushi encima."
+      },
+      "placeNote": {
+        "en": "The main shop in Sennichimae.",
+        "ja": "千日前の本店。",
+        "es": "La tienda principal, en Sennichimae."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/osaka/kuromon-market/2026-05-17/20260517_161101.jpg",
+          "thumb": "photos/osaka/kuromon-market/2026-05-17/thumbs/20260517_161101.jpg",
+          "caption": {
+            "en": "Takoyaki from Wanaka",
+            "ja": "わなかのたこ焼き",
+            "es": "Takoyaki de Wanaka"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beijing-snacks",
+      "category": "world",
+      "style": {
+        "en": "Street snacks",
+        "ja": "屋台のおやつ",
+        "es": "Antojitos callejeros"
+      },
+      "shop": {
+        "en": "Beijing snacks",
+        "ja": "北京のおやつ",
+        "es": "Antojitos en Pekín"
+      },
+      "dish": {
+        "en": "Snacks around Beijing",
+        "ja": "北京のおやつ",
+        "es": "Antojitos por Pekín"
+      },
+      "area": {
+        "en": "Beijing, China",
+        "ja": "中国・北京",
+        "es": "Pekín, China"
+      },
+      "date": "2024-09-03",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Small treats from a week in Beijing: something sweet in a Nanluoguxiang hutong, bubble tea on Wangfujing and a dessert with a smile at Shichahai.",
+        "ja": "北京での一週間の小さなおやつ。南鑼鼓巷の胡同で甘いもの、王府井でタピオカミルクティー、什刹海で笑顔のデザート。",
+        "es": "Pequeños antojos de una semana en Pekín: algo dulce en un hutong de Nanluoguxiang, bubble tea en Wangfujing y un postre sonriente en Shichahai."
+      },
+      "placeNote": {
+        "en": "",
+        "ja": "",
+        "es": ""
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/china/beijing/nanluoguxiang/2024-09-03/20240903_200015.jpg",
+          "thumb": "photos/china/beijing/nanluoguxiang/2024-09-03/thumbs/20240903_200015.jpg",
+          "caption": {
+            "en": "A treat in the hutong",
+            "ja": "胡同でおやつ",
+            "es": "Un antojo en el hutong"
+          },
+          "date": "2024-09-03"
+        },
+        {
+          "src": "photos/china/beijing/wangfujing/2024-09-06/20240906_182910.jpg",
+          "thumb": "photos/china/beijing/wangfujing/2024-09-06/thumbs/20240906_182910.jpg",
+          "caption": {
+            "en": "Bubble tea on Wangfujing Street",
+            "ja": "王府井でタピオカ",
+            "es": "Bubble tea en la calle Wangfujing"
+          },
+          "date": "2024-09-06"
+        },
+        {
+          "src": "photos/china/beijing/shichahai/2024-09-08/20240908_162313.jpg",
+          "thumb": "photos/china/beijing/shichahai/2024-09-08/thumbs/20240908_162313.jpg",
+          "caption": {
+            "en": "A smiling dessert",
+            "ja": "笑顔のデザート",
+            "es": "Un postre sonriente"
+          },
+          "date": "2024-09-08"
         }
       ]
     }
