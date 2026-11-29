@@ -28,10 +28,6 @@
     {
       "label": { "en": "Comfort food", "ja": "大好物", "es": "Comida favorita" },
       "value": { "en": "A good bowl of ramen", "ja": "おいしいラーメン", "es": "Un buen plato de ramen" }
-    },
-    {
-      "label": { "en": "This diary", "ja": "このサイト", "es": "Este diario" },
-      "value": { "en": "Hand-built static scrapbook", "ja": "手作りの静的スクラップブック", "es": "Cuaderno estático hecho a mano" }
     }
   ],
   "interests": [
@@ -44,9 +40,9 @@
     { "en": "Football", "ja": "サッカー", "es": "Fútbol" }
   ],
   "colophon": {
-    "en": "Built with plain HTML, CSS, and JavaScript (no frameworks, no trackers) and hosted on GitHub Pages. All photos are stripped of EXIF/GPS metadata before publishing.",
-    "ja": "フレームワークやトラッカーを使わず、シンプルなHTML・CSS・JavaScriptで作り、GitHub Pagesで公開しています。公開する写真はすべてEXIF・位置情報を削除しています。",
-    "es": "Hecho a mano con HTML, CSS y JavaScript puros (sin frameworks ni rastreadores) y alojado en GitHub Pages. Todas las fotos se publican sin metadatos EXIF ni GPS."
+    "en": "Photos and words by Copito. Always growing — new trips, food and photos are added along the way. Thanks for stopping by!",
+    "ja": "写真と文：コピト。新しい旅や食べもの、写真を少しずつ追加しています。見に来てくれてありがとう！",
+    "es": "Fotos y textos de Copito. Siempre creciendo: voy sumando nuevos viajes, comida y fotos. ¡Gracias por pasar por aquí!"
   },
   "links": []
 }
