@@ -322,6 +322,8 @@
     const proj = d3.geoMercator().fitExtent([[40, 40], [W - 40, H - 40]], fitShape);
     const path = d3.geoPath(proj);
     const nexts = c.nextSpots.filter((n) => regionOf(n) === info.slug);
+    const groups = place.split && muni ? areaGroups(c, info, place) : null;
+    const groupOf = groups ? new Map(groups.filter((g) => g.feature).map((g) => [g.feature.id, g])) : null;
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": regionName(info) });
     // Shapes live in one layer that is scaled when zooming; pins sit on top and
     // are only moved, so dots and labels keep their size at any zoom.
@@ -340,8 +342,34 @@
       for (const f of muni) {
         if (f.id.slice(0, 2) !== info.code) continue;
         const hit = areas.has(f.id) || spots.some((s) => d3.geoContains(f, [s.lon, s.lat]));
-        layer.append(svgEl("path", { d: path(f), class: "muni" + (hit ? " visited" : ""), "data-name": muniName(f) }));
+        const el = svgEl("path", { d: path(f), class: "muni" + (hit ? " visited" : ""), "data-name": muniName(f) });
+        const g = groupOf && groupOf.get(f.id);
+        if (g) {
+          el.classList.add("link");
+          el.setAttribute("tabindex", "0");
+          el.setAttribute("role", "link");
+          el.setAttribute("aria-label", g.name);
+          const open = () => { location.hash = `#/trips/${c.slug}/${info.slug}/${g.key}`; };
+          el.addEventListener("click", open);
+          el.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+        }
+        layer.append(el);
       }
+    }
+    // Hand-made areas (no border on the map) get one pin each.
+    for (const g of groups ? groups.filter((x) => x.custom) : []) {
+      const lon = g.spots.reduce((a, { s }) => a + s.lon, 0) / g.spots.length;
+      const lat = g.spots.reduce((a, { s }) => a + s.lat, 0) / g.spots.length;
+      const [x, y] = proj([lon, lat]);
+      const pin = svgEl("g", { class: "pin area-pin", tabindex: "0", role: "link", "aria-label": g.name, "data-x": x, "data-y": y });
+      pin.append(svgEl("circle", { cx: x, cy: y, r: 11, "data-name": g.name }));
+      const label = svgEl("text", { x: x + 17, y: y + 10 });
+      label.textContent = g.name;
+      pin.append(label);
+      const open = () => { location.hash = `#/trips/${c.slug}/${info.slug}/${g.key}`; };
+      pin.addEventListener("click", open);
+      pin.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+      svg.append(pin);
     }
 
     nexts.forEach((s) => {
@@ -354,7 +382,7 @@
       svg.append(g);
     });
 
-    spots.forEach((s, i) => {
+    if (!place.split) spots.forEach((s, i) => {
       const [x, y] = proj([s.lon, s.lat]);
       const g = svgEl("g", { class: "pin", tabindex: "0", role: "link", "aria-label": loc(s.name), "data-x": x, "data-y": y });
       g.append(svgEl("circle", { cx: x, cy: y, r: 11, "data-name": loc(s.name) }));
@@ -748,6 +776,143 @@
       h("ul", {}, hits.map((f) => h("li", {}, muniName(f)))));
   }
 
+  // ---------- areas (prefectures split into wards / cities) ----------
+  // A place with "split" groups its spots by the municipality they sit in.
+  // split.custom adds hand-made areas (e.g. Odaiba) and split.assign fixes spots
+  // the simplified borders miss. Order: municipality code, custom areas after the 23 wards.
+  const areaKey = (f) => (MUNI_NAMES[f.id]?.en || f.properties.n).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  function areaGroups(c, info, place) {
+    if (!MUNI) return null;
+    if (place._groups && place._groups.lang === lang) return place._groups.list;
+    const split = place.split || {};
+    const munis = MUNI.filter((f) => f.id.slice(0, 2) === info.code);
+    const byKey = new Map();
+    const add = (key, make, sp, i) => {
+      if (!byKey.has(key)) byKey.set(key, { key, spots: [], ...make() });
+      byKey.get(key).spots.push({ s: sp, i });
+    };
+    (place.spots || []).forEach((sp, i) => {
+      const custom = (split.custom || []).find((g) => (g.spots || []).includes(sp.id));
+      if (custom) return add(custom.key, () => ({ name: loc(custom.name), alt: lang === "ja" ? custom.name.en : custom.name.ja, order: custom.order || "1312z", custom }), sp, i);
+      let f = split.assign && split.assign[sp.id] ? munis.find((m) => m.id === split.assign[sp.id]) : null;
+      if (!f) f = munis.find((m) => d3.geoContains(m, [sp.lon, sp.lat]));
+      if (!f) { // nearest municipality as a last resort
+        let best = Infinity;
+        for (const m of munis) { const d = d3.geoDistance(d3.geoCentroid(m), [sp.lon, sp.lat]); if (d < best) { best = d; f = m; } }
+      }
+      const n = MUNI_NAMES[f.id];
+      add(areaKey(f), () => ({ name: muniName(f), alt: n ? (lang === "ja" ? n.en : n.ja) : "", order: f.id, feature: f }), sp, i);
+    });
+    const list = [...byKey.values()].sort((a, b) => a.order.localeCompare(b.order));
+    place._groups = { lang, list };
+    return list;
+  }
+
+  function areaCard(c, info, g) {
+    const photos = g.spots.flatMap(({ s }) => spotPhotos(s));
+    const cover = photos[0] ? coverOf(photos, null) : null;
+    const pic = h("div", { class: "pic" });
+    if (cover) pic.append(h("img", { src: cover.thumb || cover.src, alt: "", loading: "lazy" }));
+    else pic.append(postcard(info.slug + g.key));
+    return h("a", { class: "polaroid", href: `#/trips/${c.slug}/${info.slug}/${g.key}` },
+      pic,
+      h("div", { class: "cap" }, g.name),
+      h("div", { class: "sub" }, `${t("spotsCount", g.spots.length)} · ${t("photosCount", photos.length)}`));
+  }
+
+  // The overview of a split place: the map links to areas, cards replace the albums.
+  function splitView(c, info, place, back, mapCard, note) {
+    const groups = areaGroups(c, info, place);
+    const head = h("div", { class: "pref-head" }, h("h1", {}, regionName(info)), h("div", { class: "alt" }, `${regionAlt(info)} · ${groupName(c, info.group)}`));
+    if (!groups) return [back, head, loading()];
+    return [
+      back, head,
+      h("div", { class: "pref-layout" }, mapCard, h("div", {}, note)),
+      h("h2", { class: "section-title" }, t("areasPick")),
+      h("p", { class: "hint" }, t("areasHint")),
+      h("div", { class: "grid area-grid" }, groups.map((g) => areaCard(c, info, g))),
+      c.visited.size > 1 ? regionNav(c, info.slug) : null
+    ].filter(Boolean);
+  }
+
+  // One area: its own zoomed map with dots, and only its albums.
+  function areaMap(c, info, place, g) {
+    const W = 600, H = 520;
+    const pts = g.spots.map(({ s }) => [s.lon, s.lat]);
+    const lons = pts.map((p) => p[0]), lats = pts.map((p) => p[1]), pad = 0.012;
+    const box = { type: "MultiPoint", coordinates: [[Math.min(...lons) - pad, Math.min(...lats) - pad], [Math.max(...lons) + pad, Math.max(...lats) + pad]] };
+    const fit = g.feature ? { type: "GeometryCollection", geometries: [{ type: "MultiPolygon", coordinates: mainPolys(g.feature.geometry, 0.15) }, box] } : box;
+    const proj = d3.geoMercator().fitExtent([[40, 40], [W - 40, H - 40]], fit);
+    const path = d3.geoPath(proj);
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": g.name });
+    const layer = svgEl("g", { class: "zoom-layer" });
+    svg.append(layer);
+    for (const [code, f] of Object.entries(c.features)) {
+      const other = c.byCode[code];
+      layer.append(svgEl("path", { d: path(f), class: "pref context", "data-name": other ? regionName(other) : "" }));
+    }
+    for (const f of MUNI) {
+      if (f.id.slice(0, 2) !== info.code) continue;
+      const mine = g.feature && f.id === g.feature.id;
+      layer.append(svgEl("path", { d: path(f), class: "muni" + (mine ? " visited" : " area-context"), "data-name": muniName(f) }));
+    }
+    g.spots.forEach(({ s, i }) => {
+      const [x, y] = proj([s.lon, s.lat]);
+      const pin = svgEl("g", { class: "pin", tabindex: "0", role: "link", "aria-label": loc(s.name), "data-x": x, "data-y": y });
+      pin.append(svgEl("circle", { cx: x, cy: y, r: 11, "data-name": loc(s.name) }));
+      const label = svgEl("text", { x: x + 17, y: y + 10 });
+      label.textContent = loc(s.name);
+      pin.append(label);
+      const jump = () => document.getElementById(`spot-${i}`)?.scrollIntoView({ behavior: "smooth" });
+      pin.addEventListener("click", jump);
+      pin.addEventListener("keydown", (e) => { if (e.key === "Enter") jump(); });
+      svg.append(pin);
+    });
+    enableZoom(svg, layer, W, H, `${c.slug}/${info.slug}/${g.key}`);
+    if (document.fonts) document.fonts.ready.then(() => placeLabels(svg, W, H));
+    return svg;
+  }
+
+  function areaView(c, slug, key) {
+    const info = c.R[slug];
+    const place = c.visited.get(slug);
+    if (!info || !place) return [backLink(`#/trips/${c.slug}`, countryName(c)), h("p", {}, t("notFound"))];
+    const back = backLink(`#/trips/${c.slug}/${slug}`, regionName(info));
+    if (!c.features) { loadMap(c); return [back, loading()]; }
+    if (!MUNI) { loadMuni(); return [back, loading()]; }
+    const groups = areaGroups(c, info, place);
+    const gi = groups.findIndex((g) => g.key === key);
+    if (gi < 0) return [back, h("p", {}, t("notFound"))];
+    const g = groups[gi];
+
+    const mapCard = h("div", { class: "map-card" });
+    const svg = areaMap(c, info, place, g);
+    mapCard.append(svg);
+    attachTip(mapCard, svg);
+    const zbtn = (label, text, fn) => h("button", { type: "button", "aria-label": label, title: label, onclick: fn }, text);
+    mapCard.append(h("div", { class: "zoom-ctrl" },
+      zbtn(t("zoomInBtn"), "+", () => svg.zoomApi.by(2)),
+      zbtn(t("zoomOutBtn"), "−", () => svg.zoomApi.by(0.5)),
+      zbtn(t("zoomReset"), "⟲", () => svg.zoomApi.reset())));
+
+    const prev = groups[(gi - 1 + groups.length) % groups.length], next = groups[(gi + 1) % groups.length];
+    const nav = groups.length > 1 ? h("nav", { class: "pref-nav" },
+      prev === next ? h("span") : h("a", { href: `#/trips/${c.slug}/${slug}/${prev.key}`, class: "prev" }, arrowSvg("left"), h("span", {}, prev.name)),
+      h("a", { href: `#/trips/${c.slug}/${slug}/${next.key}`, class: "next" }, h("span", {}, next.name), arrowSvg("right"))) : null;
+
+    const photos = g.spots.reduce((n, { s }) => n + spotPhotos(s).length, 0);
+    return [
+      back,
+      h("div", { class: "pref-head" }, h("h1", {}, g.name),
+        h("div", { class: "alt" }, [g.alt, regionName(info)].filter(Boolean).join(" · "))),
+      h("div", { class: "area-stats" }, `${t("spotsCount", g.spots.length)} · ${t("photosCount", photos)}`),
+      mapCard,
+      h("h2", { class: "section-title" }, t("spots")),
+      ...g.spots.map(({ s, i }) => spotSection(s, i, slug + i)),
+      nav
+    ].filter(Boolean);
+  }
+
   // Previous / next visited region in the same country.
   function regionNav(c, slug) {
     const order = c.regions.map((r) => r[1]).filter((s) => c.visited.has(s));
@@ -757,6 +922,63 @@
       // With only two regions, "previous" and "next" are the same one: show it once.
       prev === next ? h("span") : h("a", { href: `#/trips/${c.slug}/${prev}`, class: "prev" }, arrowSvg("left"), h("span", {}, regionName(c.R[prev]))),
       h("a", { href: `#/trips/${c.slug}/${next}`, class: "next" }, h("span", {}, regionName(c.R[next])), arrowSvg("right")));
+  }
+
+  // One place's album: its photos grouped by visit date. Long albums show the
+  // first ALBUM_PREVIEW cards and a "See all" button.
+  const ALBUM_PREVIEW = 6;
+  function spotSection(s, i, seed) {
+
+          // One flat list of shots per spot, so the lightbox pages through everything;
+          // each card remembers where its first shot starts in that list.
+          const items = spotItems(s);
+          const all = [], start = new Map();
+          for (const it of items) { start.set(it, all.length); all.push(...shotsOf(it)); }
+          const card = (it) => {
+            const first = shotsOf(it)[0], n = it.shots ? it.shots.length : 1;
+            return h("button", { class: "polaroid" + (n > 1 ? " stack" : ""), type: "button", onclick: () => openLightbox(all, start.get(it)) },
+              h("div", { class: "pic" },
+                h("img", { src: first.thumb || first.src, alt: loc(it.caption) || loc(s.name), loading: "lazy" }),
+                n > 1 ? h("span", { class: "stack-badge", "aria-label": t("photosCount", n) }, `×${n}`) : null),
+              it.caption ? h("div", { class: "cap" }, loc(it.caption)) : null,
+              it.credit ? h("div", { class: "sub" }, `📷 ${it.credit.author}`) : null);
+          };
+          const loose = items.filter((p) => !p.date);
+          const blocks = [];
+          if (loose.length) blocks.push(h("div", { class: "grid" }, loose.map(card)));
+          for (const v of spotVisits(s)) {
+            const vp = items.filter((p) => p.date === v.date);
+            const count = vp.reduce((n, p) => n + (p.shots ? p.shots.length : 1), 0);
+            blocks.push(h("div", { class: "visit" },
+              h("h4", {}, fmtDate(v.date), count ? h("small", {}, t("photosCount", count)) : null),
+              loc(v.note) ? h("p", { class: "visit-note" }, loc(v.note)) : null,
+              vp.length ? h("div", { class: "grid" }, vp.map(card)) : null));
+          }
+          if (!blocks.length) blocks.push(h("div", { class: "grid" }, h("div", { class: "polaroid" },
+            h("div", { class: "pic" }, postcard(seed)),
+            h("div", { class: "cap" }, loc(s.name)),
+            h("div", { class: "sub" }, t("photoSoon")))));
+          let shown = 0, hidden = 0;
+          for (const b of blocks) {
+            const cards = [...b.querySelectorAll(".polaroid")];
+            let extra = 0;
+            for (const el of cards) { if (shown >= ALBUM_PREVIEW) { el.classList.add("extra"); extra++; hidden++; } else shown++; }
+            if (cards.length && extra === cards.length) b.classList.add("extra");
+          }
+          const sec = h("section", { class: "spot collapsed", id: `spot-${i}` },
+            h("h3", {}, loc(s.name), s.name && lang !== "ja" && s.name.ja ? h("small", {}, s.name.ja) : null),
+            ...blocks);
+          if (hidden) {
+            const total = spotPhotos(s).length;
+            const more = h("button", { type: "button", class: "see-all" }, t("seeAll", total));
+            more.addEventListener("click", () => {
+              const open = sec.classList.toggle("collapsed") === false;
+              more.textContent = open ? t("showLess") : t("seeAll", total);
+              if (!open) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+            sec.append(more);
+          }
+          return sec;
   }
 
   function regionView(c, slug) {
@@ -794,41 +1016,9 @@
       noteText ? noteText.split(/\n+/).map((para) => h("p", {}, para)) : h("p", { class: "muted" }, t("noNote")));
 
     const spots = place.spots || [];
+    if (place.split) return splitView(c, info, place, back, mapCard, note);
     const spotSections = spots.length
-      ? spots.map((s, i) => {
-          // One flat list of shots per spot, so the lightbox pages through everything;
-          // each card remembers where its first shot starts in that list.
-          const items = spotItems(s);
-          const all = [], start = new Map();
-          for (const it of items) { start.set(it, all.length); all.push(...shotsOf(it)); }
-          const card = (it) => {
-            const first = shotsOf(it)[0], n = it.shots ? it.shots.length : 1;
-            return h("button", { class: "polaroid" + (n > 1 ? " stack" : ""), type: "button", onclick: () => openLightbox(all, start.get(it)) },
-              h("div", { class: "pic" },
-                h("img", { src: first.thumb || first.src, alt: loc(it.caption) || loc(s.name), loading: "lazy" }),
-                n > 1 ? h("span", { class: "stack-badge", "aria-label": t("photosCount", n) }, `×${n}`) : null),
-              it.caption ? h("div", { class: "cap" }, loc(it.caption)) : null,
-              it.credit ? h("div", { class: "sub" }, `📷 ${it.credit.author}`) : null);
-          };
-          const loose = items.filter((p) => !p.date);
-          const blocks = [];
-          if (loose.length) blocks.push(h("div", { class: "grid" }, loose.map(card)));
-          for (const v of spotVisits(s)) {
-            const vp = items.filter((p) => p.date === v.date);
-            const count = vp.reduce((n, p) => n + (p.shots ? p.shots.length : 1), 0);
-            blocks.push(h("div", { class: "visit" },
-              h("h4", {}, fmtDate(v.date), count ? h("small", {}, t("photosCount", count)) : null),
-              loc(v.note) ? h("p", { class: "visit-note" }, loc(v.note)) : null,
-              vp.length ? h("div", { class: "grid" }, vp.map(card)) : null));
-          }
-          if (!blocks.length) blocks.push(h("div", { class: "grid" }, h("div", { class: "polaroid" },
-            h("div", { class: "pic" }, postcard(slug + i)),
-            h("div", { class: "cap" }, loc(s.name)),
-            h("div", { class: "sub" }, t("photoSoon")))));
-          return h("section", { class: "spot", id: `spot-${i}` },
-            h("h3", {}, loc(s.name), s.name && lang !== "ja" && s.name.ja ? h("small", {}, s.name.ja) : null),
-            ...blocks);
-        })
+      ? spots.map((sp, i) => spotSection(sp, i, slug + i))
       : [h("p", { class: "muted" }, t("noSpots"))];
 
     return [
@@ -1369,9 +1559,10 @@
   // #/about                  about me
   function go(c, slug) { location.hash = `#/trips/${c.slug}/${slug}`; }
   function route() {
-    const tm = location.hash.match(/^#\/trips(?:\/([a-z]+)(?:\/([a-z-]+))?)?\/?$/);
+    const tm = location.hash.match(/^#\/trips(?:\/([a-z]+)(?:\/([a-z-]+)(?:\/([a-z0-9-]+))?)?)?\/?$/);
     if (tm) {
       if (tm[1] && C[tm[1]]) {
+        if (tm[3]) return { view: "area", c: C[tm[1]], slug: tm[2], key: tm[3] };
         return tm[2] ? { view: "region", c: C[tm[1]], slug: tm[2] } : { view: "country", c: C[tm[1]] };
       }
       return { view: "trips" };
@@ -1397,7 +1588,7 @@
     if (r.view === "events") return "events";
     if (r.view === "music") return "music";
     if (r.view === "about") return "about";
-    if (r.view === "trips" || r.view === "country" || r.view === "region") return "trips";
+    if (r.view === "trips" || r.view === "country" || r.view === "region" || r.view === "area") return "trips";
     return "home";
   }
   let lastRoute = "";
@@ -1410,7 +1601,7 @@
     document.body.dataset.section = sec;
     const creditEl = document.querySelector(".footer .credit");
     if (creditEl) {
-      const creditText = (r.view === "country" || r.view === "region") && r.c ? loc(r.c.credit) : "";
+      const creditText = (r.view === "country" || r.view === "region" || r.view === "area") && r.c ? loc(r.c.credit) : "";
       creditEl.hidden = !creditText;
       creditEl.textContent = creditText;
     }
@@ -1427,17 +1618,20 @@
       : r.view === "about" ? aboutView()
       : r.view === "trips" ? tripsView()
       : r.view === "region" ? regionView(r.c, r.slug)
+      : r.view === "area" ? areaView(r.c, r.slug, r.key)
       : r.view === "country" ? countryView(r.c)
       : homeView();
     app.replaceChildren(...view);
     const key = standalone ? `#/${r.view}` : location.hash;
     if (key !== lastRoute) { window.scrollTo(0, 0); lastRoute = key; }
-    const info = r.view === "region" ? r.c.R[r.slug] : null;
+    const info = r.view === "region" || r.view === "area" ? r.c.R[r.slug] : null;
+    const areaName = r.view === "area" && info && MUNI ? (areaGroups(r.c, info, r.c.visited.get(r.slug) || {}) || []).find((g) => g.key === r.key)?.name : null;
     document.title = r.view === "food" ? `${t("foodTitle")} · ${t("title")}`
       : r.view === "events" ? `${t("eventsTitle")} · ${t("title")}`
       : r.view === "music" ? `${t("musicTitle")} · ${t("title")}`
       : r.view === "about" ? `${t("aboutTitle")} · ${t("title")}`
       : r.view === "trips" ? `${t("tripsTitle")} · ${t("title")}`
+      : areaName ? `${areaName} · ${regionName(info)} · ${t("title")}`
       : info ? `${regionName(info)} · ${t("title")}`
       : r.view === "country" ? `${countryName(r.c)} · ${t("title")}` : t("title");
   }

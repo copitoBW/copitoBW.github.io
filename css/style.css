@@ -676,3 +676,17 @@ body[data-section="home"]::before { display: none; }
 .mix h3 { font-family: var(--hand); font-size: 1.7rem; line-height: 1.1; margin: 0; text-align: center; }
 .mix-note { margin: 4px 0 0; text-align: center; color: var(--ink-soft); font-size: .93rem; }
 .mix .music-actions { justify-content: center; margin-top: 10px; }
+
+/* ---------- areas (Tokyo wards) & long albums ---------- */
+.muni.link { cursor: pointer; }
+.muni.link:focus { outline: none; fill: var(--visited-hover); }
+.muni.area-context { fill: transparent; }
+.pin.area-pin circle { fill: var(--accent); }
+.area-stats { text-align: center; color: var(--ink-soft); font-size: .9rem; margin: 2px 0 14px; }
+.spot.collapsed .extra { display: none; }
+.see-all {
+  display: block; margin: 14px auto 0; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); color: var(--ink); font-weight: 700;
+  box-shadow: 0 2px 8px rgba(80,55,30,.10); transition: background .2s, color .2s;
+}
+.see-all:hover, .see-all:focus-visible { background: var(--accent); color: #fff; }

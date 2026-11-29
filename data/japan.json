@@ -6146,6 +6146,12 @@
         "13120",
         "13308"
       ],
+      "split": {
+        "custom": [
+          { "key": "odaiba", "name": { "en": "Odaiba", "ja": "お台場", "es": "Odaiba" }, "spots": ["odaiba", "rainbow-bridge"] }
+        ],
+        "assign": { "pokepark-kanto": "13225" }
+      },
       "zoomLabel": {
         "en": "23 wards",
         "ja": "23区",
