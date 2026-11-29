@@ -275,22 +275,32 @@
     const main = d3.geoMercator().fitExtent([[18, 18], [W - 18, H - 18]], fit);
     const pathMain = d3.geoPath(main);
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": countryName(c) });
+    const layer = svgEl("g", { class: "zoom-layer" });
+    svg.append(layer);
 
     let pathInset = null;
     if (c.inset && c.features[c.inset]) {
       const inset = d3.geoMercator().fitExtent([[36, 62], [296, 262]], focusShape(c.features[c.inset], [], 0.05));
       pathInset = d3.geoPath(inset);
-      svg.append(svgEl("rect", { class: "inset-box", x: 22, y: 22, width: 290, height: 254, rx: 8 }));
+      layer.append(svgEl("rect", { class: "inset-box", x: 22, y: 22, width: 290, height: 254, rx: 8 }));
       const lbl = svgEl("text", { class: "inset-label", x: 36, y: 52 });
       lbl.textContent = regionName(c.byCode[c.inset]);
-      svg.append(lbl);
+      layer.append(lbl);
     }
 
+    const labels = [];
     for (const f of feats) {
       const info = c.byCode[f.id];
       if (!info) continue;
       const isVisited = c.visited.has(info.slug);
-      const d = (f.id === c.inset && pathInset ? pathInset : pathMain)(f);
+      const pathFn = f.id === c.inset && pathInset ? pathInset : pathMain;
+      const d = pathFn(f);
+      if (isVisited) {
+        const [x, y] = pathFn.centroid({ type: "MultiPolygon", coordinates: mainPolys(f.geometry, 0.3) });
+        const weight = (c.visited.get(info.slug).spots || []).reduce((n, s) => n + spotPhotos(s).length, 0);
+        // The inset already carries its region's name.
+        if (f.id !== c.inset) labels.push({ x, y, name: regionName(info), weight, open: () => go(c, info.slug) });
+      }
       const cls = "pref" + (isVisited ? " visited" : c.nextSet.has(info.slug) ? " next" : "");
       const p = svgEl("path", { d, class: cls, "data-name": regionName(info) });
       const title = svgEl("title");
@@ -303,9 +313,23 @@
         p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(c, info.slug); } });
       }
       p.addEventListener("click", () => (isVisited ? go(c, info.slug) : toast(`${regionName(info)} — ${t("notYet")}`)));
-      svg.append(p);
+      layer.append(p);
     }
+    addMapLabels(svg, labels);
+    enableZoom(svg, layer, W, H, c.slug);
     return svg;
+  }
+
+  // Names written on the map for the places you can open. The ones with the most
+  // photos come first; a name that would overlap another stays hidden until you zoom in.
+  function addMapLabels(svg, labels) {
+    for (const l of labels.slice().sort((a, b) => b.weight - a.weight)) {
+      if (!isFinite(l.x) || !isFinite(l.y)) continue;
+      const text = svgEl("text", { class: "map-label", x: l.x, y: l.y, "data-x": l.x, "data-y": l.y, "text-anchor": "middle", "data-name": l.name });
+      text.textContent = l.name;
+      text.addEventListener("click", l.open);
+      svg.append(text);
+    }
   }
 
   // One region, with its neighbours faded, (for Japan) its cities/wards, and the place pins.
@@ -401,6 +425,11 @@
       g.addEventListener("keydown", (e) => { if (e.key === "Enter") jump(); });
       svg.append(g);
     });
+    if (groups) addMapLabels(svg, groups.filter((g) => g.feature || g.shape).map((g) => {
+      const [x, y] = path.centroid(g.feature ? { type: "MultiPolygon", coordinates: mainPolys(g.feature.geometry, 0.3) } : g.shape);
+      const weight = g.spots.reduce((n, { s }) => n + spotPhotos(s).length, 0);
+      return { x, y, name: g.name, weight, open: () => { location.hash = `#/trips/${c.slug}/${info.slug}/${g.key}`; } };
+    }));
     enableZoom(svg, layer, W, H, `${c.slug}/${info.slug}`);
     // Labels can only be measured once the map is on the page (and again once the font loads).
     if (document.fonts) document.fonts.ready.then(() => placeLabels(svg, W, H));
@@ -416,7 +445,10 @@
   function enableZoom(svg, layer, W, H, key) {
     const st = zoomView[key] || (zoomView[key] = { k: 1, x: 0, y: 0 });
     const pins = [...svg.querySelectorAll(".pin")];
+    const names = [...svg.querySelectorAll(".map-label")];
     let raf = 0;
+    // Names keep their on-screen size, so re-place them when the map is resized.
+    if (window.ResizeObserver) new ResizeObserver(() => placeLabels(svg, W, H)).observe(svg);
     const apply = () => {
       st.k = Math.min(MAX_ZOOM, Math.max(1, st.k));
       st.x = Math.min(0, Math.max(W - W * st.k, st.x));
@@ -426,6 +458,9 @@
         const x = st.x + st.k * +g.dataset.x, y = st.y + st.k * +g.dataset.y;
         const circle = g.querySelector("circle");
         circle.setAttribute("cx", x); circle.setAttribute("cy", y);
+      }
+      for (const n of names) {
+        n.setAttribute("x", st.x + st.k * +n.dataset.x); n.setAttribute("y", st.y + st.k * +n.dataset.y);
       }
       svg.classList.toggle("zoomed", st.k > 1);
       svg.style.touchAction = st.k > 1 ? "none" : "pan-y";
@@ -541,6 +576,23 @@
       }
       text.setAttribute("display", "none");
     });
+    // Area names: centered on their area, about 12px on screen whatever the map's size.
+    const width = svg.getBoundingClientRect().width;
+    if (!width) return;
+    const s = W / width;
+    for (const text of svg.querySelectorAll(".map-label")) {
+      text.removeAttribute("display");
+      text.style.fontSize = `${(width > 480 ? 13.5 : 12) * s}px`;
+      const x = +text.getAttribute("x"), y = +text.getAttribute("y");
+      const bb = text.getBBox();
+      const w = bb.width + 3 * s, h = bb.height * 0.62; // the letters, not the whole line box
+      const box = { x: x - w / 2, y: y - h / 2, w, h };
+      const inside = box.x >= 0 && box.y >= 0 && box.x + w <= W && box.y + h <= H;
+      const free = !placed.some((p) => clash(box, p)) &&
+        !dots.some((d) => clash(box, { x: d.x - d.r, y: d.y - d.r, w: 2 * d.r, h: 2 * d.r }));
+      if (inside && free) placed.push(box);
+      else text.setAttribute("display", "none");
+    }
   }
 
   // ---------- shared bits ----------
@@ -738,10 +790,17 @@
 
     const total = c.regions.length;
     const n = c.visited.size;
-    const card = h("div", { class: "map-card" });
+    const card = h("div", { class: "map-card country" });
     const svg = countryMap(c);
     card.append(svg);
     attachTip(card, svg);
+    const zbtn = (label, text, fn) => h("button", { type: "button", "aria-label": label, title: label, onclick: fn }, text);
+    card.append(h("div", { class: "zoom-ctrl" },
+      zbtn(t("zoomInBtn"), "+", () => svg.zoomApi.by(2)),
+      zbtn(t("zoomOutBtn"), "−", () => svg.zoomApi.by(0.5)),
+      zbtn(t("zoomReset"), "⟲", () => svg.zoomApi.reset())));
+    if (n) card.append(h("p", { class: "map-hint tap" }, t("tapHint", unit(c, false))));
+    card.append(h("p", { class: "map-hint" }, t("zoomHint")));
 
     const legend = h("div", { class: "legend" },
       h("span", {}, h("i", { style: "background:var(--visited)" }), t("legendVisited")),
@@ -762,7 +821,6 @@
       h("div", { class: "counter" }, h("strong", {}, t("counter", n, total, unit(c, true))), progressBar(n, total)),
       card,
       legend,
-      n ? h("p", { class: "hint" }, t("tapHint", unit(c, false))) : null,
       nextItems.length ? h("h2", { class: "section-title" }, t("nextTitle")) : null,
       nextItems.length ? h("div", { class: "next-card" }, h("ul", { class: "next-list" }, nextItems)) : null,
       h("h2", { class: "section-title" }, t("visitedTitle", unit(c, true))),
@@ -832,7 +890,8 @@
     return h("a", { class: "polaroid", href: `#/trips/${c.slug}/${info.slug}/${g.key}` },
       pic,
       h("div", { class: "cap" }, g.name),
-      h("div", { class: "sub" }, `${t("spotsCount", g.spots.length)} · ${t("photosCount", photos.length)}`));
+      h("div", { class: "sub" }, `${t("spotsCount", g.spots.length)} · ${t("photosCount", photos.length)}`),
+      h("div", { class: "open-cta" }, t("openArea"), arrowSvg("right")));
   }
 
   // The overview of a split place: the map links to areas, cards replace the albums.
@@ -844,7 +903,6 @@
       back, head,
       h("div", { class: "pref-layout" }, mapCard, h("div", {}, note)),
       h("h2", { class: "section-title" }, t("areasPick")),
-      h("p", { class: "hint" }, t("areasHint")),
       h("div", { class: "grid area-grid" }, groups.map((g) => areaCard(c, info, g))),
       c.visited.size > 1 ? regionNav(c, info.slug) : null
     ].filter(Boolean);
@@ -902,7 +960,7 @@
     if (gi < 0) return [back, h("p", {}, t("notFound"))];
     const g = groups[gi];
 
-    const mapCard = h("div", { class: "map-card" });
+    const mapCard = h("div", { class: "map-card solo" });
     const svg = areaMap(c, info, place, g);
     mapCard.append(svg);
     attachTip(mapCard, svg);
@@ -911,6 +969,8 @@
       zbtn(t("zoomInBtn"), "+", () => svg.zoomApi.by(2)),
       zbtn(t("zoomOutBtn"), "−", () => svg.zoomApi.by(0.5)),
       zbtn(t("zoomReset"), "⟲", () => svg.zoomApi.reset())));
+    mapCard.append(h("p", { class: "map-hint tap" }, t("pinsHint")));
+    mapCard.append(h("p", { class: "map-hint" }, t("zoomHint")));
 
     const prev = groups[(gi - 1 + groups.length) % groups.length], next = groups[(gi + 1) % groups.length];
     const nav = groups.length > 1 ? h("nav", { class: "pref-nav" },
@@ -1025,6 +1085,8 @@
       zbtn(t("zoomInBtn"), "+", () => svg.zoomApi.by(2)),
       zbtn(t("zoomOutBtn"), "−", () => svg.zoomApi.by(0.5)),
       zbtn(t("zoomReset"), "⟲", () => svg.zoomApi.reset())));
+    if (place.split) mapCard.append(h("p", { class: "map-hint tap" }, t("areasMapHint")));
+    else if ((place.spots || []).length) mapCard.append(h("p", { class: "map-hint tap" }, t("pinsHint")));
     mapCard.append(h("p", { class: "map-hint" }, t("zoomHint")));
 
     const noteText = loc(place.note);
@@ -1128,7 +1190,7 @@
     return el;
   };
 
-  function foodEntryCard(entry, catMap) {
+  function foodEntryCard(entry, catMap, inCollection) {
     const rawPhotos = (entry.photos || []).flatMap(shotsOf).map((p) => ({
       ...p,
       date: p.date || entry.date,
@@ -1164,6 +1226,8 @@
         rel: "noopener noreferrer"
       }, t("foodMaps"), extSvg()) : null
     ].filter(Boolean);
+    const coll = !inCollection && entry.collection ? (FOOD.collections || []).find((c) => c.id === entry.collection) : null;
+    if (coll) metaBits.push(h("a", { class: "food-maps", href: `#/food/${coll.id}` }, loc(coll.name), arrowSvg("right")));
 
     const tasting = loc(entry.tastingNote);
     const placeNote = loc(entry.placeNote);
@@ -1183,6 +1247,64 @@
       details);
   }
 
+  // ---------- food collections (e.g. every shop on Tokyo Ramen Street) ----------
+  // A collection is a set of food entries that share "collection": "<id>". Its page is a
+  // stamp card (one stamp per shop, in the order I ate there) followed by the entries.
+  const collectionEntries = (coll) => (FOOD.entries || []).filter((e) => e.collection === coll.id)
+    .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+  function collectionBanner(coll) {
+    const entries = collectionEntries(coll);
+    const cover = (coll.boards || [])[0] || ((entries[0] || {}).photos || []).flatMap(shotsOf)[0];
+    return h("a", { class: "coll-banner", href: `#/food/${coll.id}` },
+      cover ? h("img", { src: cover.thumb || cover.src, alt: "", loading: "lazy" }) : null,
+      h("div", { class: "coll-banner-text" },
+        h("div", { class: "kicker" }, t("collKicker")),
+        h("h2", {}, loc(coll.name)),
+        h("p", {}, t("collCount", entries.length), coll.complete ? h("span", { class: "coll-done" }, `✓ ${t("collComplete")}`) : null)),
+      h("span", { class: "coll-go" }, t("collOpen"), arrowSvg("right")));
+  }
+
+  function collectionView(coll, catMap) {
+    const entries = collectionEntries(coll);
+    const boards = (coll.boards || []).map((p) => ({ ...p }));
+    const stamps = entries.map((e, i) => {
+      const first = (e.photos || []).flatMap(shotsOf)[0];
+      return h("a", { class: "stamp", href: `#food-${e.id}`, onclick: (ev) => {
+        ev.preventDefault();
+        document.getElementById(`food-${e.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      } },
+        h("div", { class: "stamp-ring" },
+          first ? h("img", { src: first.thumb || first.src, alt: "", loading: "lazy" }) : null,
+          h("span", { class: "stamp-no" }, String(i + 1))),
+        h("div", { class: "stamp-name" }, loc(e.shop)),
+        h("div", { class: "stamp-sub" }, [loc(e.style), /^\d{4}-\d{2}-\d{2}$/.test(e.date || "") ? fmtDate(e.date) : e.date].filter(Boolean).join(" · ")));
+    });
+    const board = boards.length ? h("div", { class: "coll-board" },
+      h("button", { class: "polaroid" + (boards.length > 1 ? " stack" : ""), type: "button", onclick: () => openLightbox(boards, 0) },
+        h("div", { class: "pic" },
+          h("img", { src: boards[0].thumb || boards[0].src, alt: loc(boards[0].caption) || "", loading: "lazy" }),
+          boards.length > 1 ? h("span", { class: "stack-badge", "aria-label": t("photosCount", boards.length) }, `×${boards.length}`) : null),
+        h("div", { class: "cap" }, loc(boards[0].caption)))) : null;
+    return [
+      backLink("#/food", t("foodTitle")),
+      h("section", { class: "hero" },
+        h("div", { class: "kicker" }, [t("collKicker"), loc(coll.place)].filter(Boolean).join(" · ")),
+        h("h1", {}, loc(coll.name)),
+        loc(coll.note) ? h("p", {}, loc(coll.note)) : null),
+      h("div", { class: "stamp-card" },
+        h("div", { class: "stamp-head" },
+          h("strong", {}, t("collCount", entries.length)),
+          coll.complete ? h("span", { class: "coll-done" }, `✓ ${t("collComplete")}`) : null,
+          loc(coll.detail) ? h("small", {}, loc(coll.detail)) : null),
+        h("div", { class: "stamp-grid" }, stamps),
+        h("p", { class: "map-hint tap" }, t("collHint"))),
+      board,
+      h("h2", { class: "section-title" }, t("collBowls")),
+      h("div", { class: "food-list" }, entries.map((e) => foodEntryCard(e, catMap, true)))
+    ].filter(Boolean);
+  }
+
   function foodView(routeCat) {
     const hero = h("section", { class: "hero" }, h("h1", {}, t("foodTitle")), h("p", {}, t("foodSubtitle")));
     if (!FOOD) {
@@ -1192,6 +1314,8 @@
 
     const cats = FOOD.categories || [];
     const catMap = Object.fromEntries(cats.map((c) => [c.id, c]));
+    const openColl = (FOOD.collections || []).find((c) => c.id === routeCat);
+    if (openColl) return collectionView(openColl, catMap);
     if (routeCat && catMap[routeCat]) foodCat = routeCat;
     if (foodCat !== "all" && !catMap[foodCat]) foodCat = "all";
 
@@ -1224,6 +1348,7 @@
       hero,
       h("p", { class: "stats" }, t("foodStats", entries.length, totalPhotos)),
       filterBar,
+      ...(FOOD.collections || []).filter((c) => foodCat === "all" || collectionEntries(c).some((e) => e.category === foodCat)).map(collectionBanner),
       list
     ];
   }

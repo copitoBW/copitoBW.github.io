@@ -8,6 +8,132 @@
   ],
   "entries": [
     {
+      "id": "tokyo-midtown-christmas-2026",
+      "category": "holidays",
+      "tag": { "en": "Christmas", "ja": "クリスマス", "es": "Navidad" },
+      "title": {
+        "en": "Tokyo Midtown Christmas Lights",
+        "ja": "東京ミッドタウンのクリスマスイルミネーション",
+        "es": "Luces de Navidad en Tokyo Midtown"
+      },
+      "place": {
+        "en": "Roppongi, Tokyo",
+        "ja": "東京・六本木",
+        "es": "Roppongi, Tokio"
+      },
+      "date": "2026-11-28",
+      "note": {
+        "en": "Found on the walk from the ginkgo avenue: a garden full of lit trees, a blue Christmas tree and a field of glowing orbs.",
+        "ja": "いちょう並木からの散歩で出会った、光る木々の庭園、青いクリスマスツリー、そして光る球体の広場。",
+        "es": "Lo encontré caminando desde la avenida de ginkgos: un jardín de árboles iluminados, un árbol de Navidad azul y un campo de esferas luminosas."
+      },
+      "highlights": [
+        { "en": "Field of glowing orbs", "ja": "光る球体の広場", "es": "Campo de esferas luminosas" },
+        { "en": "Blue Christmas tree", "ja": "青いクリスマスツリー", "es": "Árbol de Navidad azul" }
+      ],
+      "photos": [
+        {
+          "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_184041.jpg",
+          "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_184041.jpg",
+          "caption": {
+            "en": "A field of glowing orbs",
+            "ja": "光る球体の広場",
+            "es": "Un campo de esferas luminosas"
+          }
+        },
+        {
+          "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_183438.jpg",
+          "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_183438.jpg",
+          "caption": {
+            "en": "The Christmas tree in blue",
+            "ja": "青く光るクリスマスツリー",
+            "es": "El árbol de Navidad en azul"
+          }
+        },
+        {
+          "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_183741.jpg",
+          "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_183741.jpg",
+          "caption": {
+            "en": "A ginkgo wrapped in lights",
+            "ja": "光をまとったいちょう",
+            "es": "Un ginkgo envuelto en luces"
+          }
+        },
+        {
+          "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_182933.jpg",
+          "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_182933.jpg",
+          "caption": {
+            "en": "The lit garden path",
+            "ja": "光の小道",
+            "es": "El sendero iluminado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yoyogi-forest-of-lights-2026",
+      "category": "holidays",
+      "tag": { "en": "Winter Illuminations", "ja": "冬・イルミネーション", "es": "Invierno · Luces" },
+      "title": {
+        "en": "Yoyogi Forest of Lights",
+        "ja": "代々木フォレスト・オブ・ライツ",
+        "es": "Yoyogi Forest of Lights"
+      },
+      "place": {
+        "en": "Yoyogi Park, Tokyo",
+        "ja": "東京・代々木公園",
+        "es": "Parque Yoyogi, Tokio"
+      },
+      "date": "2026-11-22",
+      "note": {
+        "en": "Lights among the trees of Yoyogi Park, a glowing mascot, and the park's new fountain running in blue.",
+        "ja": "代々木公園の木々の間のイルミネーション、光るマスコット、そして青く光る新しい噴水。",
+        "es": "Luces entre los árboles del parque Yoyogi, una mascota luminosa y la nueva fuente del parque en azul."
+      },
+      "highlights": [
+        { "en": "Glowing mascot", "ja": "光るマスコット", "es": "Mascota luminosa" },
+        { "en": "The new fountain", "ja": "新しい噴水", "es": "La nueva fuente" }
+      ],
+      "photos": [
+        {
+          "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_191951.jpg",
+          "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_191951.jpg",
+          "caption": {
+            "en": "The glowing mascot",
+            "ja": "光るマスコット",
+            "es": "La mascota luminosa"
+          }
+        },
+        {
+          "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_194247.jpg",
+          "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_194247.jpg",
+          "caption": {
+            "en": "The new fountain in blue",
+            "ja": "青く光る新しい噴水",
+            "es": "La nueva fuente en azul"
+          }
+        },
+        {
+          "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_192010.jpg",
+          "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_192010.jpg",
+          "caption": {
+            "en": "String lights between the trees",
+            "ja": "木々の間のストリングライト",
+            "es": "Guirnaldas de luces entre los árboles"
+          }
+        },
+        {
+          "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_192755.jpg",
+          "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_192755.jpg",
+          "caption": {
+            "en": "The entrance sign",
+            "ja": "入口のサイン",
+            "es": "El cartel de entrada"
+          }
+        }
+      ]
+    },
+    {
       "id": "marunouchi-christmas-2026",
       "category": "holidays",
       "tag": { "en": "Christmas", "ja": "クリスマス", "es": "Navidad" },
@@ -75,11 +201,11 @@
         "ja": "東京・青山一丁目",
         "es": "Aoyama-itchōme, Tokio"
       },
-      "date": "2026-11-15",
+      "date": "2026-11-28",
       "note": {
-        "en": "Peak golden ginkgo leaves at dusk — the whole avenue glows yellow once the streetlights come on.",
-        "ja": "夕暮れ時の見頃を迎えた黄金色のいちょう並木。街灯が灯ると通り全体が金色に輝きます。",
-        "es": "Hojas doradas de ginkgo en su punto máximo al atardecer; toda la avenida brilla en amarillo al encenderse las farolas."
+        "en": "Two visits: golden leaves at dusk on 15 November, then back on 28 November for the peak, with the avenue closed to cars and the ground covered in leaves.",
+        "ja": "2回訪問。11月15日は夕暮れの黄金色、11月28日は見頃のピーク。歩行者天国になった並木道は落ち葉のじゅうたんでした。",
+        "es": "Dos visitas: hojas doradas al atardecer el 15 de noviembre, y de nuevo el 28 para verlas en su mejor momento, con la avenida cerrada a los autos y el suelo cubierto de hojas."
       },
       "highlights": [
         { "en": "Golden ginkgo tunnel", "ja": "黄金色のトンネル", "es": "Túnel dorado de ginkgos" },
@@ -111,6 +237,33 @@
             "en": "The ginkgo tunnel",
             "ja": "いちょうのトンネル",
             "es": "El túnel de ginkgos"
+          }
+        },
+        {
+          "src": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/20261128_175446.jpg",
+          "thumb": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/thumbs/20261128_175446.jpg",
+          "caption": {
+            "en": "The avenue at its peak",
+            "ja": "見頃のいちょう並木",
+            "es": "La avenida en su mejor momento"
+          }
+        },
+        {
+          "src": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/20261128_180032.jpg",
+          "thumb": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/thumbs/20261128_180032.jpg",
+          "caption": {
+            "en": "The avenue closed to cars",
+            "ja": "歩行者天国になった並木道",
+            "es": "La avenida cerrada a los autos"
+          }
+        },
+        {
+          "src": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/20261128_175600.jpg",
+          "thumb": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/thumbs/20261128_175600.jpg",
+          "caption": {
+            "en": "A carpet of ginkgo leaves",
+            "ja": "いちょうの葉のじゅうたん",
+            "es": "Una alfombra de hojas de ginkgo"
           }
         }
       ]

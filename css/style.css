@@ -692,3 +692,61 @@ body[data-section="home"]::before { display: none; }
 .see-all:hover, .see-all:focus-visible { background: var(--accent); color: #fff; }
 .muni.custom-area { fill: color-mix(in srgb, var(--pin) 70%, var(--card)); stroke: var(--pin); stroke-width: 1.4; stroke-dasharray: 4 3; }
 .muni.visited.custom-area:hover, .muni.visited.custom-area:focus { fill: var(--pin); }
+
+/* ---------- names on the maps, tap cues, area page map ---------- */
+.map-label {
+  font-family: var(--body); font-weight: 700; fill: var(--ink); cursor: pointer; user-select: none;
+  paint-order: stroke; stroke: var(--card); stroke-width: .3em; stroke-linejoin: round; dominant-baseline: central;
+}
+.map-hint.tap { font-size: .85rem; font-weight: 700; color: var(--accent); }
+.map-hint.tap + .map-hint { margin-top: 2px; }
+.map-card.solo { max-width: 400px; }
+.map-card.country { max-width: 640px; }
+.open-cta {
+  display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 6px;
+  font-size: .78rem; font-weight: 700; color: var(--accent);
+}
+.open-cta .ico { width: 1em; height: 1em; }
+
+/* ---------- food collections: banner on the Food page, stamp card on its own page ---------- */
+.coll-banner {
+  display: grid; grid-template-columns: 96px 1fr; gap: 6px 16px; align-items: center;
+  max-width: 640px; margin: 22px auto 0; padding: 12px 16px 12px 12px; text-decoration: none; color: var(--ink);
+  background: var(--card); border-radius: 6px; box-shadow: var(--shadow); border-left: 6px solid var(--accent);
+  transition: transform .2s;
+}
+.coll-banner:hover, .coll-banner:focus-visible { transform: scale(1.015); }
+.coll-banner img { grid-row: span 2; width: 96px; height: 96px; object-fit: cover; border-radius: 4px; display: block; }
+.coll-banner h2 { font-family: var(--hand); font-size: 1.9rem; line-height: 1.05; margin: 2px 0 0; }
+.coll-banner p { margin: 2px 0 0; color: var(--ink-soft); font-size: .9rem; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.coll-go { display: inline-flex; align-items: center; gap: 2px; font-size: .85rem; font-weight: 700; color: var(--accent); }
+.coll-go .ico { width: 1em; height: 1em; }
+.coll-done { color: var(--pin); font-weight: 700; white-space: nowrap; }
+
+.hero .kicker { margin-bottom: 4px; }
+.stamp-card {
+  max-width: 760px; margin: 18px auto 0; padding: 16px 16px 12px; background: var(--card);
+  border-radius: 6px; box-shadow: var(--shadow); border: 2px dashed var(--line);
+}
+.stamp-head { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px; margin-bottom: 14px; }
+.stamp-head strong { font-family: var(--hand); font-size: 1.6rem; line-height: 1; }
+.stamp-head small { flex-basis: 100%; text-align: center; color: var(--ink-soft); }
+.stamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 18px 12px; }
+.stamp { display: block; text-align: center; text-decoration: none; color: var(--ink); }
+.stamp-ring {
+  position: relative; width: min(100%, 108px); aspect-ratio: 1 / 1; margin: 0 auto; padding: 4px; border-radius: 50%;
+  border: 3px solid var(--accent); background: var(--paper-2); transition: transform .2s;
+}
+.stamp:nth-child(odd) .stamp-ring { transform: rotate(-5deg); }
+.stamp:nth-child(even) .stamp-ring { transform: rotate(4deg); }
+.stamp:hover .stamp-ring, .stamp:focus-visible .stamp-ring { transform: rotate(0) scale(1.06); }
+.stamp-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.stamp-no {
+  position: absolute; left: -4px; top: -4px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: .85rem; line-height: 26px; text-align: center;
+}
+.stamp-name { font-family: var(--hand); font-size: 1.15rem; line-height: 1.1; margin-top: 8px; }
+.stamp-sub { font-size: .72rem; color: var(--ink-soft); margin-top: 2px; }
+.coll-board { max-width: 420px; margin: 30px auto 0; }
+.coll-board .polaroid { transform: rotate(-1deg); }
+.coll-board .polaroid .pic { aspect-ratio: 4 / 3; }

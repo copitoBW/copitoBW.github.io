@@ -16,11 +16,12 @@
   "places": [
     {
       "prefecture": "tokyo",
+      "cover": "photos/tokyo/tokyo-tower/2026-11-21/20261121_192336.jpg",
       "visits": [],
       "note": {
-        "en": "The page that never stops growing. Anime pilgrimages (the Your Name stairs, Shimokitazawa for Bocchi the Rock!, Odaiba for Digimon), cherry blossoms at Chidorigafuchi, my favourite bridge in Yoyogi Park, and long walks that end at Tokyo Station.",
-        "ja": "いつまでも増え続けるページ。聖地巡礼（『君の名は。』の階段、『ぼっち・ざ・ろっく！』の下北沢、『デジモン』のお台場）、千鳥ヶ淵の桜、代々木公園のお気に入りの橋、そして東京駅まで続く長い散歩。",
-        "es": "La página que nunca deja de crecer. Peregrinajes de anime (las escaleras de Your Name, Shimokitazawa por Bocchi the Rock!, Odaiba por Digimon), los cerezos de Chidorigafuchi, mi puente favorito del parque Yoyogi y caminatas largas que terminan en la estación de Tokio."
+        "en": "There is always something new to see and eat here. Most of all, I love just walking around.",
+        "ja": "いつ来ても新しい発見とおいしいものがある街。何より、ただ歩くのが大好き。",
+        "es": "Siempre hay algo nuevo que ver y comer. Y sobre todo, me encanta caminar por la ciudad."
       },
       "spots": [
         {
@@ -1977,6 +1978,29 @@
                   }
                 }
               ]
+            },
+            {
+              "date": "2026-11-28",
+              "photos": [
+                {
+                  "src": "photos/tokyo/harajuku/2026-11-28/20261128_193745.jpg",
+                  "thumb": "photos/tokyo/harajuku/2026-11-28/thumbs/20261128_193745.jpg",
+                  "caption": {
+                    "en": "Prada Aoyama's glass building",
+                    "ja": "プラダ青山店のガラスの建物",
+                    "es": "El edificio de cristal de Prada Aoyama"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/harajuku/2026-11-28/20261128_194955.jpg",
+                  "thumb": "photos/tokyo/harajuku/2026-11-28/thumbs/20261128_194955.jpg",
+                  "caption": {
+                    "en": "Snow sculptures in Harajuku",
+                    "ja": "原宿の雪像",
+                    "es": "Esculturas de nieve en Harajuku"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -2170,6 +2194,105 @@
                   ]
                 }
               ]
+            },
+            {
+              "date": "2026-11-22",
+              "photos": [
+                {
+                  "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_191951.jpg",
+                  "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_191951.jpg",
+                  "caption": {
+                    "en": "A glowing mascot at Yoyogi Forest of Lights",
+                    "ja": "代々木フォレスト・オブ・ライツの光るマスコット",
+                    "es": "Una mascota luminosa en Yoyogi Forest of Lights"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_192010.jpg",
+                  "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_192010.jpg",
+                  "caption": {
+                    "en": "String lights between the trees",
+                    "ja": "木々の間のストリングライト",
+                    "es": "Guirnaldas de luces entre los árboles"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_192158.jpg",
+                  "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_192158.jpg",
+                  "caption": {
+                    "en": "The big pine, lit up",
+                    "ja": "ライトアップされた大きな松",
+                    "es": "El gran pino iluminado"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_192755.jpg",
+                  "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_192755.jpg",
+                  "caption": {
+                    "en": "Yoyogi Forest of Lights",
+                    "ja": "代々木フォレスト・オブ・ライツ",
+                    "es": "Yoyogi Forest of Lights"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_194247.jpg",
+                  "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_194247.jpg",
+                  "caption": {
+                    "en": "The new fountain, almost finished, with the Docomo tower far behind",
+                    "ja": "完成間近の新しい噴水、遠くにドコモタワー",
+                    "es": "La nueva fuente, casi terminada, con la torre Docomo al fondo"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "My favourite bridge at night",
+                    "ja": "夜のお気に入りの橋",
+                    "es": "Mi puente favorito de noche"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_194710.jpg",
+                      "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_194710.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_194739.jpg",
+                      "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_194739.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/yoyogi-park/2026-11-22/20261122_194744.jpg",
+                      "thumb": "photos/tokyo/yoyogi-park/2026-11-22/thumbs/20261122_194744.jpg"
+                    }
+                  ]
+                }
+              ],
+              "note": {
+                "en": "Yoyogi Forest of Lights, the new fountain almost finished, and my favourite bridge again.",
+                "ja": "代々木フォレスト・オブ・ライツ、完成間近の新しい噴水、そしてまたお気に入りの橋へ。",
+                "es": "Yoyogi Forest of Lights, la nueva fuente casi terminada y, otra vez, mi puente favorito."
+              }
+            },
+            {
+              "date": "2026-11-28",
+              "photos": [
+                {
+                  "src": "photos/tokyo/yoyogi-park/2026-11-28/20261128_202051.jpg",
+                  "thumb": "photos/tokyo/yoyogi-park/2026-11-28/thumbs/20261128_202051.jpg",
+                  "caption": {
+                    "en": "The fountain again, lit in gold",
+                    "ja": "金色に光る噴水、再び",
+                    "es": "La fuente otra vez, iluminada en dorado"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/yoyogi-park/2026-11-28/20261128_202129.jpg",
+                  "thumb": "photos/tokyo/yoyogi-park/2026-11-28/thumbs/20261128_202129.jpg",
+                  "caption": {
+                    "en": "The Docomo tower in pink, seen from the park",
+                    "ja": "公園から見たピンクのドコモタワー",
+                    "es": "La torre Docomo en rosa, vista desde el parque"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -2333,6 +2456,23 @@
                     "ja": "赤レンガの駅舎",
                     "es": "La fachada de ladrillo rojo"
                   }
+                },
+                {
+                  "caption": {
+                    "en": "My first ramen, at Ikaruga on Tokyo Ramen Street",
+                    "ja": "はじめてのラーメン、東京ラーメンストリートの斑鳩で",
+                    "es": "Mi primer ramen, en Ikaruga, Tokyo Ramen Street"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/ramen-street/2023-02-19/20230219_193804.jpg",
+                      "thumb": "photos/tokyo/ramen-street/2023-02-19/thumbs/20230219_193804.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/ramen-street/2023-02-19/20230219_193632.jpg",
+                      "thumb": "photos/tokyo/ramen-street/2023-02-19/thumbs/20230219_193632.jpg"
+                    }
+                  ]
                 }
               ]
             }
@@ -5033,6 +5173,40 @@
           ]
         },
         {
+          "id": "oreryu-shio-ramen",
+          "name": {
+            "en": "Oreryū Shio Ramen, Shibuya",
+            "ja": "俺流塩らーめん（渋谷）",
+            "es": "Oreryū Shio Ramen, Shibuya"
+          },
+          "lat": 35.6648,
+          "lon": 139.6985,
+          "visits": [
+            {
+              "date": "2026-11-28",
+              "photos": [
+                {
+                  "caption": {
+                    "en": "Shio ramen at Oreryū",
+                    "ja": "俺流塩らーめんの一杯",
+                    "es": "Ramen shio en Oreryū"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/oreryu-shio-ramen/2026-11-28/20261128_204232.jpg",
+                      "thumb": "photos/tokyo/oreryu-shio-ramen/2026-11-28/thumbs/20261128_204232.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/oreryu-shio-ramen/2026-11-28/20261128_204238.jpg",
+                      "thumb": "photos/tokyo/oreryu-shio-ramen/2026-11-28/thumbs/20261128_204238.jpg"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "pokepark-kanto",
           "name": {
             "en": "PokéPark Kanto",
@@ -5692,6 +5866,77 @@
                 "ja": "いちょうの季節。青山から六本木、恵比寿まで雨の夜を歩いた。",
                 "es": "Temporada de ginkgos: una caminata lluviosa de Aoyama a Roppongi y Ebisu."
               }
+            },
+            {
+              "date": "2026-11-28",
+              "photos": [
+                {
+                  "caption": {
+                    "en": "The ginkgo avenue at its peak",
+                    "ja": "見頃を迎えたいちょう並木",
+                    "es": "La avenida de ginkgos en su mejor momento"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/20261128_175310.jpg",
+                      "thumb": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/thumbs/20261128_175310.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/20261128_175446.jpg",
+                      "thumb": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/thumbs/20261128_175446.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/20261128_175407.jpg",
+                  "thumb": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/thumbs/20261128_175407.jpg",
+                  "caption": {
+                    "en": "Everyone came to see it",
+                    "ja": "みんな見に来ていた",
+                    "es": "Todos vinieron a verla"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "A carpet of ginkgo leaves",
+                    "ja": "いちょうの葉のじゅうたん",
+                    "es": "Una alfombra de hojas de ginkgo"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/20261128_175600.jpg",
+                      "thumb": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/thumbs/20261128_175600.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/20261128_175903.jpg",
+                      "thumb": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/thumbs/20261128_175903.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/20261128_180032.jpg",
+                  "thumb": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/thumbs/20261128_180032.jpg",
+                  "caption": {
+                    "en": "The avenue closed to cars",
+                    "ja": "歩行者天国になった並木道",
+                    "es": "La avenida cerrada a los autos"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/20261128_180607.jpg",
+                  "thumb": "photos/tokyo/jingu-gaien-ginkgo/2026-11-28/thumbs/20261128_180607.jpg",
+                  "caption": {
+                    "en": "Me in the middle of the avenue",
+                    "ja": "並木道の真ん中で",
+                    "es": "Yo en medio de la avenida"
+                  }
+                }
+              ],
+              "note": {
+                "en": "Back two weeks later to catch the ginkgo at its peak, then on foot to Tokyo Midtown, Omotesandō, Harajuku and Yoyogi Park.",
+                "ja": "2週間後、見頃のいちょうを見に再訪。そこから東京ミッドタウン、表参道、原宿、代々木公園まで歩いた。",
+                "es": "Volví dos semanas después para ver los ginkgos en su mejor momento, y luego a pie hasta Tokyo Midtown, Omotesandō, Harajuku y el parque Yoyogi."
+              }
             }
           ]
         },
@@ -5833,6 +6078,93 @@
                       "thumb": "photos/tokyo/roppongi-hills/2026-11-15/thumbs/20261115_184422.jpg"
                     }
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tokyo-midtown",
+          "name": {
+            "en": "Tokyo Midtown",
+            "ja": "東京ミッドタウン",
+            "es": "Tokyo Midtown"
+          },
+          "lat": 35.6657,
+          "lon": 139.731,
+          "visits": [
+            {
+              "date": "2026-11-28",
+              "photos": [
+                {
+                  "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_182933.jpg",
+                  "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_182933.jpg",
+                  "caption": {
+                    "en": "The lit garden path at Tokyo Midtown",
+                    "ja": "東京ミッドタウンの光の小道",
+                    "es": "El sendero iluminado de Tokyo Midtown"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_183438.jpg",
+                  "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_183438.jpg",
+                  "caption": {
+                    "en": "The Christmas tree in blue",
+                    "ja": "青く光るクリスマスツリー",
+                    "es": "El árbol de Navidad en azul"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_183522.jpg",
+                  "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_183522.jpg",
+                  "caption": {
+                    "en": "Lights along the stream",
+                    "ja": "小川沿いのイルミネーション",
+                    "es": "Luces a lo largo del arroyo"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "Ginkgo trees wrapped in lights",
+                    "ja": "光をまとったいちょう",
+                    "es": "Ginkgos envueltos en luces"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_183702.jpg",
+                      "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_183702.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_183741.jpg",
+                      "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_183741.jpg"
+                    }
+                  ]
+                },
+                {
+                  "caption": {
+                    "en": "A field of glowing orbs",
+                    "ja": "光る球体の広場",
+                    "es": "Un campo de esferas luminosas"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_183953.jpg",
+                      "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_183953.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_184041.jpg",
+                      "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_184041.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/tokyo-midtown/2026-11-28/20261128_184926.jpg",
+                  "thumb": "photos/tokyo/tokyo-midtown/2026-11-28/thumbs/20261128_184926.jpg",
+                  "caption": {
+                    "en": "Decorations hanging over the plaza",
+                    "ja": "広場に吊るされた飾り",
+                    "es": "Adornos colgando sobre la plaza"
+                  }
                 }
               ]
             }
@@ -7428,6 +7760,7 @@
     },
     {
       "prefecture": "ibaraki",
+      "cover": "photos/ibaraki/mount-tsukuba/2023-02-09/20230209_135048.jpg",
       "visits": [],
       "note": {
         "en": "My first weeks in Japan, in early 2023: Tsukuba, the cable car up Mount Tsukuba, and Matsumi Park, where I went to feed the ducks and found the plum trees in bloom.",
@@ -9476,7 +9809,7 @@
           ]
         }
       ],
-      "cover": "photos/nara/todaiji/2026-05-16/20260516_091752.jpg"
+      "cover": "photos/nara/todaiji/2026-05-16/20260516_085746.jpg"
     },
     {
       "prefecture": "hyogo",
@@ -9693,9 +10026,9 @@
                   "src": "photos/shimane/izumo-taisha/2026-05-12/20260512_140722.jpg",
                   "thumb": "photos/shimane/izumo-taisha/2026-05-12/thumbs/20260512_140722.jpg",
                   "caption": {
-                    "en": "An en-musubi soft-serve",
-                    "ja": "縁結びソフト",
-                    "es": "Un helado en-musubi"
+                    "en": "An en-musubi soft-serve at Izumo Zenzai Honpo",
+                    "ja": "出雲ぜんざい本舗の縁結びソフト",
+                    "es": "Un helado en-musubi en Izumo Zenzai Honpo"
                   }
                 },
                 {
