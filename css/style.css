@@ -690,3 +690,5 @@ body[data-section="home"]::before { display: none; }
   box-shadow: 0 2px 8px rgba(80,55,30,.10); transition: background .2s, color .2s;
 }
 .see-all:hover, .see-all:focus-visible { background: var(--accent); color: #fff; }
+.muni.custom-area { fill: color-mix(in srgb, var(--pin) 70%, var(--card)); stroke: var(--pin); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.muni.visited.custom-area:hover, .muni.visited.custom-area:focus { fill: var(--pin); }

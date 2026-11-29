@@ -357,7 +357,14 @@
       }
     }
     // Hand-made areas (no border on the map) get one pin each.
-    for (const g of groups ? groups.filter((x) => x.custom) : []) {
+    for (const g of groups ? groups.filter((x) => x.custom && x.shape) : []) {
+      const el = svgEl("path", { d: path(g.shape), class: "muni visited link custom-area", tabindex: "0", role: "link", "aria-label": g.name, "data-name": g.name });
+      const open = () => { location.hash = `#/trips/${c.slug}/${info.slug}/${g.key}`; };
+      el.addEventListener("click", open);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+      layer.append(el);
+    }
+    for (const g of groups ? groups.filter((x) => x.custom && !x.shape) : []) {
       const lon = g.spots.reduce((a, { s }) => a + s.lon, 0) / g.spots.length;
       const lat = g.spots.reduce((a, { s }) => a + s.lat, 0) / g.spots.length;
       const [x, y] = proj([lon, lat]);
@@ -781,6 +788,14 @@
   // split.custom adds hand-made areas (e.g. Odaiba) and split.assign fixes spots
   // the simplified borders miss. Order: municipality code, custom areas after the 23 wards.
   const areaKey = (f) => (MUNI_NAMES[f.id]?.en || f.properties.n).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  // A hand-drawn outline ([[lon, lat], ...]) as a GeoJSON feature with d3's winding.
+  function customShape(custom) {
+    if (!custom.shape) return null;
+    let ring = custom.shape.slice();
+    let f = { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [ring] } };
+    if (d3.geoArea(f) > 2 * Math.PI) f.geometry.coordinates = [ring.reverse()];
+    return f;
+  }
   function areaGroups(c, info, place) {
     if (!MUNI) return null;
     if (place._groups && place._groups.lang === lang) return place._groups.list;
@@ -793,7 +808,7 @@
     };
     (place.spots || []).forEach((sp, i) => {
       const custom = (split.custom || []).find((g) => (g.spots || []).includes(sp.id));
-      if (custom) return add(custom.key, () => ({ name: loc(custom.name), alt: lang === "ja" ? custom.name.en : custom.name.ja, order: custom.order || "1312z", custom }), sp, i);
+      if (custom) return add(custom.key, () => ({ name: loc(custom.name), alt: lang === "ja" ? custom.name.en : custom.name.ja, order: custom.order || "1312z", custom, shape: customShape(custom) }), sp, i);
       let f = split.assign && split.assign[sp.id] ? munis.find((m) => m.id === split.assign[sp.id]) : null;
       if (!f) f = munis.find((m) => d3.geoContains(m, [sp.lon, sp.lat]));
       if (!f) { // nearest municipality as a last resort
@@ -841,7 +856,8 @@
     const pts = g.spots.map(({ s }) => [s.lon, s.lat]);
     const lons = pts.map((p) => p[0]), lats = pts.map((p) => p[1]), pad = 0.012;
     const box = { type: "MultiPoint", coordinates: [[Math.min(...lons) - pad, Math.min(...lats) - pad], [Math.max(...lons) + pad, Math.max(...lats) + pad]] };
-    const fit = g.feature ? { type: "GeometryCollection", geometries: [{ type: "MultiPolygon", coordinates: mainPolys(g.feature.geometry, 0.15) }, box] } : box;
+    const own = g.feature ? { type: "MultiPolygon", coordinates: mainPolys(g.feature.geometry, 0.15) } : g.shape ? g.shape.geometry : null;
+    const fit = own ? { type: "GeometryCollection", geometries: [own, box] } : box;
     const proj = d3.geoMercator().fitExtent([[40, 40], [W - 40, H - 40]], fit);
     const path = d3.geoPath(proj);
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": g.name });
@@ -856,6 +872,7 @@
       const mine = g.feature && f.id === g.feature.id;
       layer.append(svgEl("path", { d: path(f), class: "muni" + (mine ? " visited" : " area-context"), "data-name": muniName(f) }));
     }
+    if (g.shape) layer.append(svgEl("path", { d: path(g.shape), class: "muni visited custom-area", "data-name": g.name }));
     g.spots.forEach(({ s, i }) => {
       const [x, y] = proj([s.lon, s.lat]);
       const pin = svgEl("g", { class: "pin", tabindex: "0", role: "link", "aria-label": loc(s.name), "data-x": x, "data-y": y });
