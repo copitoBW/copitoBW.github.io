@@ -1,0 +1,454 @@
+{
+  "since": "2023-02",
+  "updated": "2026-11-29",
+  "topSongs": [
+    {
+      "title": "Love Runs Out",
+      "artist": "OneRepublic"
+    },
+    {
+      "title": "Love Me To Heaven",
+      "artist": "Jonas Brothers"
+    },
+    {
+      "title": "Hysteria",
+      "artist": "Muse"
+    },
+    {
+      "title": "恋する惑星「アナタ」",
+      "artist": "Ai Tomioka"
+    },
+    {
+      "title": "Lay All Your Love On Me",
+      "artist": "ABBA"
+    },
+    {
+      "title": "Given Up",
+      "artist": "Linkin Park"
+    },
+    {
+      "title": "Shinunoga E-Wa",
+      "artist": "Fujii Kaze"
+    },
+    {
+      "title": "Hoy Quiero",
+      "artist": "Adammo"
+    },
+    {
+      "title": "Plug In Baby (XX Anniversary RemiXX)",
+      "artist": "Muse"
+    },
+    {
+      "title": "King For A Day",
+      "artist": "Pierce The Veil"
+    }
+  ],
+  "topArtists": [
+    {
+      "artist": "5 Seconds of Summer",
+      "country": "Australia"
+    },
+    {
+      "artist": "OneRepublic",
+      "country": "United States"
+    },
+    {
+      "artist": "Taylor Swift",
+      "country": "United States"
+    },
+    {
+      "artist": "IVE",
+      "country": "South Korea"
+    },
+    {
+      "artist": "Linkin Park",
+      "country": "United States"
+    },
+    {
+      "artist": "Grupo 5",
+      "country": "Peru"
+    },
+    {
+      "artist": "Jonas Brothers",
+      "country": "United States"
+    },
+    {
+      "artist": "David Guetta",
+      "country": "France"
+    },
+    {
+      "artist": "Muse",
+      "country": "United Kingdom"
+    },
+    {
+      "artist": "Vaundy",
+      "country": "Japan"
+    }
+  ],
+  "years": [
+    {
+      "year": "2023",
+      "songs": [
+        {
+          "title": "Papercut",
+          "artist": "Zedd"
+        },
+        {
+          "title": "I AM",
+          "artist": "IVE"
+        },
+        {
+          "title": "Hold On Tight",
+          "artist": "aespa"
+        },
+        {
+          "title": "Addicted To A Memory",
+          "artist": "Zedd"
+        },
+        {
+          "title": "Azul",
+          "artist": "Cristian Castro"
+        },
+        {
+          "title": "Abrázame Muy Fuerte",
+          "artist": "Juan Gabriel"
+        },
+        {
+          "title": "Suna",
+          "artist": "Mar de Copas"
+        },
+        {
+          "title": "Las Pequeñas Cosas",
+          "artist": "Jotdog"
+        },
+        {
+          "title": "Lloviendo Estrellas",
+          "artist": "Cristian Castro"
+        },
+        {
+          "title": "Lo Pasado, Pasado",
+          "artist": "José José"
+        }
+      ],
+      "artists": [
+        {
+          "artist": "IVE",
+          "country": "South Korea"
+        },
+        {
+          "artist": "Red Velvet",
+          "country": "South Korea"
+        },
+        {
+          "artist": "Zedd",
+          "country": "Germany"
+        },
+        {
+          "artist": "aespa",
+          "country": "South Korea"
+        },
+        {
+          "artist": "Cristian Castro",
+          "country": "Mexico"
+        }
+      ]
+    },
+    {
+      "year": "2024",
+      "songs": [
+        {
+          "title": "Symphony (feat. Zara Larsson)",
+          "artist": "Clean Bandit"
+        },
+        {
+          "title": "Cure For Me",
+          "artist": "AURORA"
+        },
+        {
+          "title": "Jenny (I Wanna Ruin Our Friendship)",
+          "artist": "Studio Killers"
+        },
+        {
+          "title": "Over and Out (feat. Charlott Boss)",
+          "artist": "KSHMR"
+        },
+        {
+          "title": "Abrázame Muy Fuerte",
+          "artist": "Juan Gabriel"
+        },
+        {
+          "title": "El Ritmo de Mi Corazón",
+          "artist": "Gian Marco"
+        },
+        {
+          "title": "Blood In The Wine",
+          "artist": "AURORA"
+        },
+        {
+          "title": "Azúcar Amargo",
+          "artist": "Fey"
+        },
+        {
+          "title": "All Night",
+          "artist": "IVE"
+        },
+        {
+          "title": "The Last Of The Real Ones",
+          "artist": "Fall Out Boy"
+        }
+      ],
+      "artists": [
+        {
+          "artist": "IVE",
+          "country": "South Korea"
+        },
+        {
+          "artist": "Grupo 5",
+          "country": "Peru"
+        },
+        {
+          "artist": "aespa",
+          "country": "South Korea"
+        },
+        {
+          "artist": "(G)I-DLE",
+          "country": "South Korea"
+        },
+        {
+          "artist": "5 Seconds of Summer",
+          "country": "Australia"
+        }
+      ]
+    },
+    {
+      "year": "2025",
+      "songs": [
+        {
+          "title": "Hysteria",
+          "artist": "Muse"
+        },
+        {
+          "title": "Out Of Control",
+          "artist": "Hoobastank"
+        },
+        {
+          "title": "En cambio no",
+          "artist": "Laura Pausini"
+        },
+        {
+          "title": "The Emptiness Machine",
+          "artist": "Linkin Park"
+        },
+        {
+          "title": "Ya No Tiene Novio",
+          "artist": "Sebastián Yatra"
+        },
+        {
+          "title": "i like the way you kiss me",
+          "artist": "Artemas"
+        },
+        {
+          "title": "Love Runs Out",
+          "artist": "OneRepublic"
+        },
+        {
+          "title": "we can't be friends (wait for your love)",
+          "artist": "Ariana Grande"
+        },
+        {
+          "title": "Tú",
+          "artist": "Noelia"
+        },
+        {
+          "title": "Given Up",
+          "artist": "Linkin Park"
+        }
+      ],
+      "artists": [
+        {
+          "artist": "Taylor Swift",
+          "country": "United States"
+        },
+        {
+          "artist": "5 Seconds of Summer",
+          "country": "Australia"
+        },
+        {
+          "artist": "OneRepublic",
+          "country": "United States"
+        },
+        {
+          "artist": "Linkin Park",
+          "country": "United States"
+        },
+        {
+          "artist": "Grupo 5",
+          "country": "Peru"
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "songs": [
+        {
+          "title": "Love Me To Heaven",
+          "artist": "Jonas Brothers"
+        },
+        {
+          "title": "Love Runs Out",
+          "artist": "OneRepublic"
+        },
+        {
+          "title": "Hoy Quiero",
+          "artist": "Adammo"
+        },
+        {
+          "title": "Plug In Baby (XX Anniversary RemiXX)",
+          "artist": "Muse"
+        },
+        {
+          "title": "Oddloop",
+          "artist": "Frederic"
+        },
+        {
+          "title": "恋する惑星「アナタ」",
+          "artist": "Ai Tomioka"
+        },
+        {
+          "title": "newsong",
+          "artist": "tacica"
+        },
+        {
+          "title": "Lay All Your Love On Me",
+          "artist": "ABBA"
+        },
+        {
+          "title": "Tres",
+          "artist": "Libido"
+        },
+        {
+          "title": "Lejos de Ti (feat. Gian Marco) (Live)",
+          "artist": "Grupo 5"
+        }
+      ],
+      "artists": [
+        {
+          "artist": "5 Seconds of Summer",
+          "country": "Australia"
+        },
+        {
+          "artist": "OneRepublic",
+          "country": "United States"
+        },
+        {
+          "artist": "Jonas Brothers",
+          "country": "United States"
+        },
+        {
+          "artist": "Taylor Swift",
+          "country": "United States"
+        },
+        {
+          "artist": "Vaundy",
+          "country": "Japan"
+        }
+      ]
+    }
+  ],
+  "countries": [
+    {
+      "id": "peru",
+      "songs": [
+        {
+          "title": "Hoy Quiero",
+          "artist": "Adammo"
+        },
+        {
+          "title": "Lejos de Ti (feat. Gian Marco) (Live)",
+          "artist": "Grupo 5"
+        },
+        {
+          "title": "Tres",
+          "artist": "Libido"
+        },
+        {
+          "title": "Suna",
+          "artist": "Mar de Copas"
+        },
+        {
+          "title": "El Ritmo de Mi Corazón",
+          "artist": "Gian Marco"
+        }
+      ],
+      "artists": [
+        {
+          "artist": "Grupo 5",
+          "country": "Peru"
+        },
+        {
+          "artist": "Adammo",
+          "country": "Peru"
+        },
+        {
+          "artist": "Gian Marco",
+          "country": "Peru"
+        },
+        {
+          "artist": "Armonía 10",
+          "country": "Peru"
+        },
+        {
+          "artist": "Agua Marina",
+          "country": "Peru"
+        }
+      ]
+    },
+    {
+      "id": "japan",
+      "songs": [
+        {
+          "title": "恋する惑星「アナタ」",
+          "artist": "Ai Tomioka"
+        },
+        {
+          "title": "Shinunoga E-Wa",
+          "artist": "Fujii Kaze"
+        },
+        {
+          "title": "Oddloop",
+          "artist": "Frederic"
+        },
+        {
+          "title": "東京フラッシュ",
+          "artist": "Vaundy"
+        },
+        {
+          "title": "Pray",
+          "artist": "Tommy heavenly6"
+        }
+      ],
+      "artists": [
+        {
+          "artist": "Vaundy",
+          "country": "Japan"
+        },
+        {
+          "artist": "Fujii Kaze",
+          "country": "Japan"
+        },
+        {
+          "artist": "YOASOBI",
+          "country": "Japan"
+        },
+        {
+          "artist": "Ai Tomioka",
+          "country": "Japan"
+        },
+        {
+          "artist": "BABYMETAL",
+          "country": "Japan"
+        }
+      ]
+    }
+  ]
+}

@@ -213,6 +213,7 @@
       "id": "rs-ikaruga",
       "category": "ramen",
       "collection": "tokyo-ramen-street",
+      "slot": 8,
       "style": {
         "en": "Seafood tonkotsu",
         "ja": "魚介豚骨",
@@ -273,6 +274,7 @@
       "id": "rs-kakushinka",
       "category": "ramen",
       "collection": "tokyo-ramen-street",
+      "slot": 7,
       "style": {
         "en": "Iekei",
         "ja": "家系",
@@ -333,6 +335,7 @@
       "id": "rs-oreshiki-jun",
       "category": "ramen",
       "collection": "tokyo-ramen-street",
+      "slot": 5,
       "style": {
         "en": "Tonkotsu",
         "ja": "豚骨",
@@ -382,6 +385,7 @@
       "id": "rs-hanamichian",
       "category": "ramen",
       "collection": "tokyo-ramen-street",
+      "slot": 6,
       "style": {
         "en": "Miso",
         "ja": "味噌",
@@ -431,6 +435,7 @@
       "id": "rs-soranoiro",
       "category": "ramen",
       "collection": "tokyo-ramen-street",
+      "slot": 2,
       "style": {
         "en": "Shoyu",
         "ja": "醤油",
@@ -480,6 +485,7 @@
       "id": "rs-rokurinsha",
       "category": "ramen",
       "collection": "tokyo-ramen-street",
+      "slot": 3,
       "style": {
         "en": "Tsukemen",
         "ja": "つけめん",
@@ -529,6 +535,7 @@
       "id": "rs-hirugao",
       "category": "ramen",
       "collection": "tokyo-ramen-street",
+      "slot": 4,
       "style": {
         "en": "Shio",
         "ja": "塩",
@@ -578,6 +585,7 @@
       "id": "rs-hasegawa",
       "category": "ramen",
       "collection": "tokyo-ramen-street",
+      "slot": 10,
       "style": {
         "en": "Kitakata",
         "ja": "喜多方",
@@ -627,6 +635,7 @@
       "id": "rs-gyoku",
       "category": "ramen",
       "collection": "tokyo-ramen-street",
+      "slot": 1,
       "style": {
         "en": "Niboshi",
         "ja": "煮干し",
@@ -676,6 +685,7 @@
       "id": "rs-hirakoya",
       "category": "ramen",
       "collection": "tokyo-ramen-street",
+      "slot": 9,
       "style": {
         "en": "Tsugaru niboshi",
         "ja": "津軽煮干",
@@ -2745,9 +2755,9 @@
         "es": "Una fila de locales de ramen bajo la estación de Tokio, cada uno con su estilo. Empezó con mi primer ramen en 2023, y en octubre de 2026 ya había comido en todos."
       },
       "detail": {
-        "en": "Nine permanent shops plus one pop-up",
-        "ja": "常設9店舗＋期間限定1店舗",
-        "es": "Nueve locales permanentes y uno temporal"
+        "en": "Eight permanent shops (1–8) plus a regional corner (9–10) with visiting shops",
+        "ja": "常設8店舗（1〜8）＋ご当地エリア（9・10）",
+        "es": "Ocho locales permanentes (1–8) y un rincón regional (9–10) con locales invitados"
       },
       "complete": true,
       "boards": [

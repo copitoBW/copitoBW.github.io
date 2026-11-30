@@ -1112,7 +1112,7 @@
 
   // ---------- lightbox ----------
   const lb = h("div", { class: "lightbox", role: "dialog", "aria-modal": "true" });
-  const lbImg = h("img", { alt: "" });
+  const lbImg = h("img", { alt: "", draggable: "false" });
   const lbCap = h("p");
   const lbCredit = h("a", { class: "lb-credit", target: "_blank", rel: "noopener" });
   const lbClose = h("button", { type: "button", class: "lb-close", "aria-label": "Close" }, "×");
@@ -1122,7 +1122,74 @@
   lb.append(lbClose, lbPrev, lbNext, lbImg, lbCap, lbCount, lbCredit);
   document.body.append(lb);
   let lbList = [], lbIndex = 0;
-  const closeLb = () => { lb.classList.remove("open"); lbImg.src = ""; };
+  const closeLb = () => { lb.classList.remove("open"); lbImg.src = ""; resetZoom(); };
+
+  // Zoom inside the viewer. Mouse: wheel or double-click to zoom, drag to move.
+  // Touch: pinch to zoom, drag to move, double-tap to reset. Keys: + - 0.
+  // The photo is scaled from its top-left corner and kept from sliding past its own frame.
+  const LB_MAX = 6;
+  const zm = { k: 1, x: 0, y: 0 };
+  function applyZoom() {
+    const w = lbImg.offsetWidth, hgt = lbImg.offsetHeight;
+    zm.k = Math.min(LB_MAX, Math.max(1, zm.k));
+    if (zm.k === 1) { zm.x = 0; zm.y = 0; }
+    zm.x = Math.min(0, Math.max(w * (1 - zm.k), zm.x));
+    zm.y = Math.min(0, Math.max(hgt * (1 - zm.k), zm.y));
+    lbImg.style.transform = zm.k === 1 ? "" : `translate(${zm.x}px, ${zm.y}px) scale(${zm.k})`;
+    lb.classList.toggle("zoomed", zm.k > 1);
+  }
+  function resetZoom() { zm.k = 1; applyZoom(); }
+  function zoomAt(factor, cx, cy) {
+    const r = lbImg.getBoundingClientRect(); // already includes the current transform
+    const left = r.left - zm.x, top = r.top - zm.y;
+    if (cx == null) { cx = left + lbImg.offsetWidth / 2; cy = top + lbImg.offsetHeight / 2; }
+    const k = Math.min(LB_MAX, Math.max(1, zm.k * factor));
+    const u = (cx - left - zm.x) / zm.k, v = (cy - top - zm.y) / zm.k;
+    zm.x = cx - left - u * k; zm.y = cy - top - v * k; zm.k = k;
+    applyZoom();
+  }
+  lbImg.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    zoomAt(Math.exp(-e.deltaY * 0.0025), e.clientX, e.clientY);
+  }, { passive: false });
+  lbImg.addEventListener("dblclick", (e) => {
+    if (zm.k > 1) resetZoom(); else zoomAt(2.5, e.clientX, e.clientY);
+  });
+  // Drag and pinch with pointer events (mouse, pen and fingers alike).
+  const ptrs = new Map();
+  let pinch = null, lastTap = 0;
+  lbImg.addEventListener("pointerdown", (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    lbImg.setPointerCapture(e.pointerId);
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) };
+    }
+    if (e.pointerType === "touch" && ptrs.size === 1) {
+      const now = Date.now();
+      if (now - lastTap < 300) { if (zm.k > 1) resetZoom(); else zoomAt(2.5, e.clientX, e.clientY); }
+      lastTap = now;
+    }
+  });
+  lbImg.addEventListener("pointermove", (e) => {
+    const prev = ptrs.get(e.pointerId);
+    if (!prev) return;
+    const cur = { x: e.clientX, y: e.clientY };
+    ptrs.set(e.pointerId, cur);
+    if (ptrs.size === 2 && pinch) {
+      const [a, b] = [...ptrs.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch.d > 0) zoomAt(d / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      pinch.d = d;
+    } else if (ptrs.size === 1 && zm.k > 1) {
+      zm.x += cur.x - prev.x; zm.y += cur.y - prev.y;
+      applyZoom();
+    }
+  });
+  const endPtr = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; };
+  lbImg.addEventListener("pointerup", endPtr);
+  lbImg.addEventListener("pointercancel", endPtr);
+  window.addEventListener("resize", () => { if (zm.k > 1) applyZoom(); });
   const step = (d) => { if (lbList.length > 1) showLb((lbIndex + d + lbList.length) % lbList.length); };
   lbPrev.addEventListener("click", () => step(-1));
   lbNext.addEventListener("click", () => step(1));
@@ -1132,18 +1199,22 @@
     if (e.key === "Escape") closeLb();
     else if (e.key === "ArrowLeft") step(-1);
     else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "+" || e.key === "=") zoomAt(1.5);
+    else if (e.key === "-") zoomAt(1 / 1.5);
+    else if (e.key === "0") resetZoom();
   });
   // Swipe left/right on phones.
   let touchX = null;
-  lb.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchstart", (e) => { touchX = e.touches.length === 1 && zm.k === 1 ? e.touches[0].clientX : null; }, { passive: true });
   lb.addEventListener("touchend", (e) => {
-    if (touchX == null) return;
+    if (touchX == null || zm.k > 1 || e.touches.length) { touchX = null; return; }
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
     touchX = null;
   });
   function showLb(i) {
     lbIndex = i;
+    resetZoom();
     const ph = lbList[i];
     lbImg.src = ph.src;
     lbImg.alt = loc(ph.caption);
@@ -1268,7 +1339,11 @@
   function collectionView(coll, catMap) {
     const entries = collectionEntries(coll);
     const boards = (coll.boards || []).map((p) => ({ ...p }));
-    const stamps = entries.map((e, i) => {
+    // Stamps follow the street's own shop board: "slot" is the shop's number on that board, so a
+    // visiting shop that later takes over a slot gets the same number. Entries below stay in date order.
+    const bySlot = entries.map((e, i) => ({ e, no: e.slot || i + 1 }))
+      .sort((a, b) => a.no - b.no || (a.e.date || "").localeCompare(b.e.date || ""));
+    const stamps = bySlot.map(({ e, no }) => {
       const first = (e.photos || []).flatMap(shotsOf)[0];
       return h("a", { class: "stamp", href: `#food-${e.id}`, onclick: (ev) => {
         ev.preventDefault();
@@ -1276,7 +1351,7 @@
       } },
         h("div", { class: "stamp-ring" },
           first ? h("img", { src: first.thumb || first.src, alt: "", loading: "lazy" }) : null,
-          h("span", { class: "stamp-no" }, String(i + 1))),
+          h("span", { class: "stamp-no" }, String(no))),
         h("div", { class: "stamp-name" }, loc(e.shop)),
         h("div", { class: "stamp-sub" }, [loc(e.style), /^\d{4}-\d{2}-\d{2}$/.test(e.date || "") ? fmtDate(e.date) : e.date].filter(Boolean).join(" · ")));
     });
@@ -1480,12 +1555,12 @@
   }
 
   // ---------- music ----------
-  let MUSIC = null, musicLoading = null, musicMood = "all";
+  let MUSIC = null, musicLoading = null, musicMood = "all", statsPeriod = "all", statsView = 0, statsCountry = 0;
   function loadMusic() {
     if (!musicLoading) {
-      musicLoading = fetch("data/music.json")
-        .then((r) => r.json())
-        .then((d) => { MUSIC = d; render(); })
+      const stats = fetch("data/music-stats.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      musicLoading = Promise.all([fetch("data/music.json").then((r) => r.json()), stats])
+        .then(([d, st]) => { MUSIC = d; MUSIC.stats = st; render(); })
         .catch((e) => {
           console.error(e);
           MUSIC = { moods: [], onRepeat: [], playlists: [] };
@@ -1569,6 +1644,91 @@
         pl.embedUrl ? embedBox : null));
   }
 
+  // Small inline flags (emoji flags do not render on Windows).
+  const FLAGS = {
+    peru: '<rect width="3" height="2" fill="#d91023"/><rect x="1" width="1" height="2" fill="#fff"/>',
+    japan: '<rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r=".6" fill="#bc002d"/>'
+  };
+  function flagSvg(id) {
+    if (!FLAGS[id]) return null;
+    const el = document.createElementNS(NS, "svg");
+    el.setAttribute("viewBox", "0 0 3 2"); el.setAttribute("aria-hidden", "true"); el.setAttribute("class", "flag");
+    el.innerHTML = FLAGS[id];
+    return el;
+  }
+
+  // Listening history: rankings only (no play counts), built by inbox/music/scripts/export_site.py.
+  function statsSection(st, songList) {
+    const periods = [{ id: "all", label: t("musicAll"), songs: st.topSongs || [], artists: st.topArtists || [] }]
+      .concat((st.years || []).map((y) => ({ id: y.year, label: y.year, songs: y.songs || [], artists: y.artists || [] })));
+    if (!periods.some((x) => x.id === statsPeriod)) statsPeriod = "all";
+    const artistList = (items) => h("ol", { class: "rank-list" }, items.map((a) =>
+      h("li", {}, h("div", {}, h("span", { class: "rank-title" }, a.artist)))));
+    const column = (title, list) => h("div", { class: "stats-col" }, h("h3", { class: "stats-sub" }, title), list);
+    const pair = (a, b) => h("div", { class: "stats-pair" }, a, b);
+    // On phones a two-column pair shows one column at a time, picked with these pills.
+    // Desktop never shows the pills and keeps both columns side by side.
+    function phoneSwitch(labels, get, set, target) {
+      const btns = labels.map((label, i) => h("button", {
+        type: "button", class: "filter-pill", "aria-pressed": "false",
+        onclick: () => { set(i); apply(); }
+      }, label));
+      function apply() {
+        btns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === get())));
+        const el = target();
+        if (el) el.dataset.show = String(get());
+      }
+      const bar = h("div", { class: "food-filters stats-switch", role: "group" }, btns);
+      bar.apply = apply;
+      return bar;
+    }
+
+    const box = h("div", { class: "stats-period" });
+    const viewSwitch = phoneSwitch([t("statsTopSongs"), t("statsTopArtists")],
+      () => statsView, (i) => { statsView = i; }, () => box.firstChild);
+    const bar = h("div", { class: "food-filters", role: "group", "aria-label": t("statsTitle", (st.since || "").slice(0, 4)) },
+      periods.map((x) => h("button", {
+        type: "button", class: "filter-pill", "data-period": x.id, "aria-pressed": "false",
+        onclick: () => { statsPeriod = x.id; show(); }
+      }, x.label)));
+    function show() {
+      const x = periods.find((y) => y.id === statsPeriod);
+      const p = pair(column(t("statsTopSongs"), songList(x.songs)), column(t("statsTopArtists"), artistList(x.artists)));
+      p.classList.add("stats-switched");
+      box.replaceChildren(p);
+      viewSwitch.apply();
+      bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.period === statsPeriod)));
+    }
+    show();
+
+    const country = (id) => (st.countries || []).find((c) => c.id === id);
+    const peru = country("peru"), japan = country("japan");
+    const countryCol = (c, name) => h("div", { class: "stats-col" },
+      h("h3", { class: "stats-sub stats-country" }, flagSvg(c.id), name),
+      h("p", { class: "stats-mini kicker" }, t("statsTopSongs")),
+      songList(c.songs || []),
+      (c.artists || []).length ? h("p", { class: "stats-mini kicker" }, t("statsTopArtists")) : null,
+      (c.artists || []).length ? artistList(c.artists) : null);
+    const countryPair = (peru && japan) ? pair(countryCol(peru, t("statsPeru")), countryCol(japan, t("statsJapan"))) : null;
+    let countrySwitch = null;
+    if (countryPair) {
+      countryPair.classList.add("stats-switched");
+      countrySwitch = phoneSwitch([[flagSvg("peru"), t("statsPeru")], [flagSvg("japan"), t("statsJapan")]],
+        () => statsCountry, (i) => { statsCountry = i; }, () => countryPair);
+      countrySwitch.apply();
+    }
+
+    return [
+      h("h2", { class: "section-title" }, t("statsTitle", (st.since || "").slice(0, 4))),
+      periods.length > 1 ? bar : null,
+      viewSwitch,
+      box,
+      (peru || japan) ? h("h2", { class: "section-title" }, t("statsCountries")) : null,
+      countrySwitch,
+      countryPair || (peru ? pair(countryCol(peru, t("statsPeru"))) : japan ? pair(countryCol(japan, t("statsJapan"))) : null)
+    ].flat().filter(Boolean);
+  }
+
   function musicView(routeMood) {
     const hero = h("section", { class: "hero" }, h("h1", {}, t("musicTitle")), h("p", {}, t("musicSubtitle")));
     if (!MUSIC) {
@@ -1580,6 +1740,12 @@
     const moodMap = Object.fromEntries(moods.map((m) => [m.id, m]));
     if (routeMood && moodMap[routeMood]) musicMood = routeMood;
     if (musicMood !== "all" && !moodMap[musicMood]) musicMood = "all";
+
+    // One note for the whole page: where the rankings come from and when they were last refreshed.
+    const updated = [MUSIC.stats && MUSIC.stats.updated, MUSIC.onRepeatPeriod && MUSIC.onRepeatPeriod.to]
+      .filter(Boolean).sort().pop();
+    hero.append(h("p", { class: "hero-note" }, t("musicSource"),
+      updated ? h("span", { class: "hero-updated" }, t("statsUpdated", fmtDate(updated))) : null));
 
     const repeat = MUSIC.onRepeat || [];
     const playlists = MUSIC.playlists || [];
@@ -1621,6 +1787,7 @@
       hero,
       repeat.length ? h("h2", { class: "section-title" }, t("musicRepeatTitle")) : null,
       repeat.length ? songList(repeat) : null,
+      MUSIC.stats ? statsSection(MUSIC.stats, songList) : null,
       playlists.length ? h("h2", { class: "section-title" }, t("musicPlaylistsTitle")) : null,
       playlists.length > 4 ? filterBar : null,
       shown.length
@@ -1764,7 +1931,10 @@
       : r.view === "country" ? countryView(r.c)
       : homeView();
     app.replaceChildren(...view);
-    const key = standalone ? `#/${r.view}` : location.hash;
+    // Filters within a section keep the scroll position, but a food collection (Tokyo Ramen
+    // Street) is its own page, so opening it starts at the top.
+    const isCollection = r.view === "food" && FOOD && (FOOD.collections || []).some((c) => c.id === r.cat);
+    const key = isCollection ? `#/food/${r.cat}` : standalone ? `#/${r.view}` : location.hash;
     if (key !== lastRoute) { window.scrollTo(0, 0); lastRoute = key; }
     const info = r.view === "region" || r.view === "area" ? r.c.R[r.slug] : null;
     const areaName = r.view === "area" && info && MUNI ? (areaGroups(r.c, info, r.c.visited.get(r.slug) || {}) || []).find((g) => g.key === r.key)?.name : null;
