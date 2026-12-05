@@ -238,6 +238,14 @@ h1.chapter { margin-top: 4px; }
 }
 .visit h4 small { font-weight: 400; color: var(--ink-soft); font-size: .8rem; }
 .visit-note { margin: 0 0 10px; color: var(--ink-soft); }
+/* A visit or entry opened from a link: a soft glow that fades out */
+.visit, .food-entry { scroll-margin-top: 80px; }
+.flash { animation: flash 2.4s ease-out; border-radius: 8px; }
+@keyframes flash {
+  0%, 35% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  100% { box-shadow: 0 0 0 6px transparent; background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
 
 /* Lightbox */
 .lightbox {

@@ -652,25 +652,44 @@
     const [y, m, d] = iso.split("-").map(Number);
     return new Intl.DateTimeFormat(LOCALES[lang], { year: "numeric", month: "short", day: "numeric" }).format(new Date(y, m - 1, d));
   };
+  // A link straight to one visit of one spot: the page scrolls to it and highlights it.
+  // Split places (Tokyo) forward it to the area page that holds the spot.
+  const momentHref = (c, slug, spotId, date) =>
+    `#/trips/${c.slug}/${slug}?spot=${encodeURIComponent(spotId)}${date ? `&day=${date}` : ""}`;
+  // Ties on the same day: the later photo (file names start with the time taken) comes first.
+  const fileKey = (p) => (p && p.src ? p.src.split("/").pop() : "");
+  const byNewest = (x, y) => y.date.localeCompare(x.date) || y.tie.localeCompare(x.tie);
+  // Every dated visit of every spot in one place, newest first.
+  function placeMoments(place) {
+    const out = [];
+    for (const s of place.spots || []) {
+      for (const v of spotVisits(s)) {
+        if (!isoDay(v.date)) continue;
+        const photos = (v.photos || []).flatMap(shotsOf).filter((p) => !p.test);
+        if (!photos.length) continue;
+        out.push({ spot: s, date: v.date, photo: photos[0], tie: photos.map(fileKey).sort().pop() });
+      }
+    }
+    return out.sort(byNewest);
+  }
   function recentItems(limit) {
     const items = [];
     for (const c of Object.values(C)) {
       for (const [slug, place] of c.visited) {
-        const photos = (place.spots || []).flatMap(spotPhotos).filter((p) => !p.test && isoDay(p.date));
-        if (!photos.length) continue;
-        const last = photos.reduce((x, y) => (y.date > x.date ? y : x));
-        items.push({ date: last.date, photo: last, title: regionName(c.R[slug]), kind: t("navTrips"), href: `#/trips/${c.slug}/${slug}` });
+        for (const m of placeMoments(place)) {
+          items.push({ ...m, title: loc(m.spot.name), kind: regionName(c.R[slug]), href: momentHref(c, slug, m.spot.id, m.date) });
+        }
       }
     }
     const add = (list, kind, href, titleOf) => {
       for (const e of list || []) {
         const photo = (e.photos || []).flatMap(shotsOf)[0];
-        if (photo && isoDay(e.date)) items.push({ date: e.date, photo, title: titleOf(e), kind, href });
+        if (photo && isoDay(e.date)) items.push({ date: e.date, tie: fileKey(photo), photo, title: titleOf(e), kind, href: e.id ? `${href}?entry=${encodeURIComponent(e.id)}` : href });
       }
     };
     if (FOOD) add(FOOD.entries, t("navFood"), "#/food", (e) => loc(e.dish) || loc(e.shop));
     if (EVENTS) add(EVENTS.entries, t("navEvents"), "#/events", (e) => loc(e.title));
-    return items.sort((x, y) => y.date.localeCompare(x.date)).slice(0, limit);
+    return items.sort(byNewest).slice(0, limit);
   }
   const musicReady = () => !!(MUSIC && !MUSIC.draft && ((MUSIC.onRepeat || []).length || (MUSIC.playlists || []).length));
 
@@ -895,13 +914,23 @@
   }
 
   // The overview of a split place: the map links to areas, cards replace the albums.
+  const LATEST_VISITS = 6;
   function splitView(c, info, place, back, mapCard, note) {
     const groups = areaGroups(c, info, place);
     const head = h("div", { class: "pref-head" }, h("h1", {}, regionName(info)), h("div", { class: "alt" }, `${regionAlt(info)} · ${groupName(c, info.group)}`));
     if (!groups) return [back, head, loading()];
+    // The newest visits first, so they can be found without knowing their ward.
+    const areaOf = new Map(groups.flatMap((g) => g.spots.map(({ s }) => [s.id, g.name])));
+    const latest = placeMoments(place).slice(0, LATEST_VISITS);
     return [
       back, head,
       h("div", { class: "pref-layout" }, mapCard, h("div", {}, note)),
+      latest.length ? h("h2", { class: "section-title" }, t("latestVisits")) : null,
+      latest.length ? h("div", { class: "grid recent" }, latest.map((m) =>
+        h("a", { class: "polaroid", href: momentHref(c, info.slug, m.spot.id, m.date) },
+          h("div", { class: "pic" }, h("img", { src: m.photo.thumb || m.photo.src, alt: "", loading: "lazy" })),
+          h("div", { class: "cap" }, loc(m.spot.name)),
+          h("div", { class: "sub" }, [areaOf.get(m.spot.id), fmtShort(m.date)].filter(Boolean).join(" · "))))) : null,
       h("h2", { class: "section-title" }, t("areasPick")),
       h("div", { class: "grid area-grid" }, groups.map((g) => areaCard(c, info, g))),
       c.visited.size > 1 ? regionNav(c, info.slug) : null
@@ -1026,7 +1055,7 @@
           for (const v of spotVisits(s)) {
             const vp = items.filter((p) => p.date === v.date);
             const count = vp.reduce((n, p) => n + (p.shots ? p.shots.length : 1), 0);
-            blocks.push(h("div", { class: "visit" },
+            blocks.push(h("div", { class: "visit", "data-date": v.date },
               h("h4", {}, fmtDate(v.date), count ? h("small", {}, t("photosCount", count)) : null),
               loc(v.note) ? h("p", { class: "visit-note" }, loc(v.note)) : null,
               vp.length ? h("div", { class: "grid" }, vp.map(card)) : null));
@@ -1042,7 +1071,7 @@
             for (const el of cards) { if (shown >= ALBUM_PREVIEW) { el.classList.add("extra"); extra++; hidden++; } else shown++; }
             if (cards.length && extra === cards.length) b.classList.add("extra");
           }
-          const sec = h("section", { class: "spot collapsed", id: `spot-${i}` },
+          const sec = h("section", { class: "spot collapsed", id: `spot-${i}`, "data-spot": s.id },
             h("h3", {}, loc(s.name), s.name && lang !== "ja" && s.name.ja ? h("small", {}, s.name.ja) : null),
             ...blocks);
           if (hidden) {
@@ -1122,7 +1151,15 @@
   lb.append(lbClose, lbPrev, lbNext, lbImg, lbCap, lbCount, lbCredit);
   document.body.append(lb);
   let lbList = [], lbIndex = 0;
-  const closeLb = () => { lb.classList.remove("open"); lbImg.src = ""; resetZoom(); };
+  // Opening the viewer adds a history entry, so the phone's back button closes the photo
+  // instead of leaving the page. Closing it any other way takes that entry back out.
+  let lbEntry = false;
+  const closeLb = () => {
+    if (!lb.classList.contains("open")) return;
+    lb.classList.remove("open"); lbImg.src = ""; resetZoom();
+    if (lbEntry) { lbEntry = false; history.back(); }
+  };
+  window.addEventListener("popstate", () => { if (lb.classList.contains("open")) { lbEntry = false; closeLb(); } });
 
   // Zoom inside the viewer. Mouse: wheel or double-click to zoom, drag to move.
   // Touch: pinch to zoom, drag to move, double-tap to reset. Keys: + - 0.
@@ -1230,6 +1267,7 @@
   }
   function openLightbox(list, i) {
     lbList = list; showLb(Math.max(0, i));
+    if (!lb.classList.contains("open") && !lbEntry) { history.pushState({ lightbox: true }, ""); lbEntry = true; }
     lb.classList.add("open");
   }
 
@@ -1866,9 +1904,18 @@
   // #/events                 events & seasons (optional #/events/<category>)
   // #/music                  music & playlists (optional #/music/<mood>)
   // #/about                  about me
+  // A page link can end in ?spot=<id>&day=<date> (one visit of a spot) or ?entry=<id>
+  // (one food or event entry): the page then scrolls to it and highlights it.
   function go(c, slug) { location.hash = `#/trips/${c.slug}/${slug}`; }
   function route() {
-    const tm = location.hash.match(/^#\/trips(?:\/([a-z]+)(?:\/([a-z-]+)(?:\/([a-z0-9-]+))?)?)?\/?$/);
+    const [path, qs = ""] = location.hash.split("?");
+    const q = new URLSearchParams(qs);
+    const focus = { spot: q.get("spot"), day: q.get("day"), entry: q.get("entry"), qs };
+    const r = routePath(path);
+    return { ...r, ...focus };
+  }
+  function routePath(path) {
+    const tm = path.match(/^#\/trips(?:\/([a-z]+)(?:\/([a-z-]+)(?:\/([a-z0-9-]+))?)?)?\/?$/);
     if (tm) {
       if (tm[1] && C[tm[1]]) {
         if (tm[3]) return { view: "area", c: C[tm[1]], slug: tm[2], key: tm[3] };
@@ -1876,15 +1923,15 @@
       }
       return { view: "trips" };
     }
-    const fm = location.hash.match(/^#\/food(?:\/([a-z0-9-]+))?/);
+    const fm = path.match(/^#\/food(?:\/([a-z0-9-]+))?/);
     if (fm) return { view: "food", cat: fm[1] || null };
-    const em = location.hash.match(/^#\/events(?:\/([a-z0-9-]+))?/);
+    const em = path.match(/^#\/events(?:\/([a-z0-9-]+))?/);
     if (em) return { view: "events", cat: em[1] || null };
-    const mm = location.hash.match(/^#\/music(?:\/([a-z0-9-]+))?/);
+    const mm = path.match(/^#\/music(?:\/([a-z0-9-]+))?/);
     if (mm) return { view: "music", mood: mm[1] || null };
-    if (/^#\/about\/?$/.test(location.hash)) return { view: "about" };
+    if (/^#\/about\/?$/.test(path)) return { view: "about" };
     // Quietly upgrade any legacy #/japan or #/japan/tokyo link to #/trips/...
-    const legacy = location.hash.match(/^#\/([a-z]+)(?:\/([a-z-]+))?/);
+    const legacy = path.match(/^#\/([a-z]+)(?:\/([a-z-]+))?/);
     if (legacy && C[legacy[1]]) {
       const upgraded = `#/trips/${legacy[1]}${legacy[2] ? `/${legacy[2]}` : ""}`;
       history.replaceState(null, "", upgraded);
@@ -1900,12 +1947,53 @@
     if (r.view === "trips" || r.view === "country" || r.view === "region" || r.view === "area") return "trips";
     return "home";
   }
-  let lastRoute = "";
+  // Scroll to the spot visit or entry a link points at, opening a collapsed album if the
+  // visit is hidden behind "See all". Returns false while the page is still loading.
+  function focusTarget(r) {
+    let el = null;
+    if (r.spot) {
+      const sec = app.querySelector(`section.spot[data-spot="${CSS.escape(r.spot)}"]`);
+      if (!sec) return false;
+      el = (r.day && sec.querySelector(`.visit[data-date="${CSS.escape(r.day)}"]`)) || sec;
+      if (sec.classList.contains("collapsed") && (el.classList.contains("extra") || el.querySelector(".polaroid.extra"))) {
+        sec.querySelector(".see-all")?.click();
+      }
+    } else if (r.entry) {
+      el = document.getElementById(`${r.view === "events" ? "event" : "food"}-${r.entry}`);
+      if (!el) return false;
+    } else return true;
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: "smooth", block: r.spot ? "start" : "center" });
+      el.classList.remove("flash");
+      void el.offsetWidth; // restart the highlight
+      el.classList.add("flash");
+    });
+    return true;
+  }
+
+  let lastRoute = "", focused = true;
   const zoomState = {}; // "country/region" -> "all" | "zoom" (for regions with a zoomed view)
   function render() {
     applyStatic();
     closeMenu();
-    const r = route();
+    let r = route();
+    // A spot link to a split place (Tokyo) goes to the area page that holds the spot.
+    if (r.view === "region" && r.spot && loaded) {
+      const place = r.c.visited.get(r.slug), info = r.c.R[r.slug];
+      if (place && info && place.split) {
+        if (!MUNI) loadMuni();
+        const g = MUNI && (areaGroups(r.c, info, place) || []).find((x) => x.spots.some(({ s }) => s.id === r.spot));
+        if (g) {
+          history.replaceState(history.state, "", `#/trips/${r.c.slug}/${r.slug}/${g.key}?${r.qs}`);
+          r = route();
+        }
+      }
+    }
+    if ((r.view === "food" || r.view === "events") && r.entry) {
+      // Show every entry, so the one linked to is not hidden by a category filter.
+      if (r.view === "food" && !r.cat) foodCat = "all";
+      if (r.view === "events" && !r.cat) eventsCat = "all";
+    }
     const sec = sectionOf(r);
     document.body.dataset.section = sec;
     const creditEl = document.querySelector(".footer .credit");
@@ -1934,8 +2022,9 @@
     // Filters within a section keep the scroll position, but a food collection (Tokyo Ramen
     // Street) is its own page, so opening it starts at the top.
     const isCollection = r.view === "food" && FOOD && (FOOD.collections || []).some((c) => c.id === r.cat);
-    const key = isCollection ? `#/food/${r.cat}` : standalone ? `#/${r.view}` : location.hash;
-    if (key !== lastRoute) { window.scrollTo(0, 0); lastRoute = key; }
+    const key = (isCollection ? `#/food/${r.cat}` : standalone ? `#/${r.view}` : location.hash.split("?")[0]) + (r.qs ? `?${r.qs}` : "");
+    if (key !== lastRoute) { window.scrollTo(0, 0); lastRoute = key; focused = false; }
+    if (!focused) focused = focusTarget(r);
     const info = r.view === "region" || r.view === "area" ? r.c.R[r.slug] : null;
     const areaName = r.view === "area" && info && MUNI ? (areaGroups(r.c, info, r.c.visited.get(r.slug) || {}) || []).find((g) => g.key === r.key)?.name : null;
     document.title = r.view === "food" ? `${t("foodTitle")} · ${t("title")}`
