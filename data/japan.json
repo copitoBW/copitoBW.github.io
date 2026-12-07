@@ -2475,6 +2475,69 @@
                   ]
                 }
               ]
+            },
+            {
+              "date": "2026-12-01",
+              "note": {
+                "en": "Something sweet at Starbucks on the north side, Tokyo Station Ichibangai, a limited ramen at Ikaruga, then the station lit up at night.",
+                "ja": "北側のスターバックスで甘いものを。東京駅一番街、斑鳩の期間限定ラーメン、そして夜の駅舎。",
+                "es": "Algo dulce en el Starbucks del lado norte, Tokyo Station Ichibangai, un ramen de edición limitada en Ikaruga y, de noche, la estación iluminada."
+              },
+              "photos": [
+                {
+                  "src": "photos/tokyo/tokyo-station/2026-12-01/20261201_163001.jpg",
+                  "thumb": "photos/tokyo/tokyo-station/2026-12-01/thumbs/20261201_163001.jpg",
+                  "caption": {
+                    "en": "A Dark Mocha Chip Frappuccino and berry cake at Starbucks",
+                    "ja": "スターバックスのダークモカチップフラペチーノとベリーのケーキ",
+                    "es": "Un Dark Mocha Chip Frappuccino y pastel de frutos rojos en Starbucks"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/tokyo-station/2026-12-01/20261201_175544.jpg",
+                  "thumb": "photos/tokyo/tokyo-station/2026-12-01/thumbs/20261201_175544.jpg",
+                  "caption": {
+                    "en": "Chiikawa Clinic decorations at Tokyo Station Ichibangai",
+                    "ja": "東京駅一番街の「ちいかわクリニック」の装飾",
+                    "es": "Decoración de Chiikawa Clinic en Tokyo Station Ichibangai"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/ramen-street/2026-12-01/20261201_180900.jpg",
+                  "thumb": "photos/tokyo/ramen-street/2026-12-01/thumbs/20261201_180900.jpg",
+                  "caption": {
+                    "en": "Ikaruga's limited garlic ramen on Ramen Street",
+                    "ja": "ラーメンストリート、斑鳩の期間限定ガーリックらー麺",
+                    "es": "El ramen de ajo de edición limitada de Ikaruga en Ramen Street"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "The Marunouchi station building at night",
+                    "ja": "夜の丸の内駅舎",
+                    "es": "El edificio Marunouchi de la estación, de noche"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/tokyo-station/2026-12-01/20261201_185932.jpg",
+                      "thumb": "photos/tokyo/tokyo-station/2026-12-01/thumbs/20261201_185932.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/tokyo-station/2026-12-01/20261201_190022.jpg",
+                      "thumb": "photos/tokyo/tokyo-station/2026-12-01/thumbs/20261201_190022.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/tokyo-station/2026-12-01/20261201_185959.jpg",
+                  "thumb": "photos/tokyo/tokyo-station/2026-12-01/thumbs/20261201_185959.jpg",
+                  "caption": {
+                    "en": "Me in front of the station",
+                    "ja": "駅舎の前で",
+                    "es": "Yo frente a la estación"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -2974,6 +3037,63 @@
                 "ja": "東京で最も有名なお花見スポットのひとつ。",
                 "es": "Uno de los lugares más famosos de Tokio para ver los cerezos."
               }
+            },
+            {
+              "date": "2026-12-01",
+              "note": {
+                "en": "Back in autumn, walking along the moat toward the palace.",
+                "ja": "秋にふたたび。お堀沿いを皇居へ向かって歩いた。",
+                "es": "De vuelta en otoño, caminando junto al foso hacia el palacio."
+              },
+              "photos": [
+                {
+                  "caption": {
+                    "en": "Grassy banks along the palace moat",
+                    "ja": "皇居のお堀の土手",
+                    "es": "Las orillas de césped del foso del palacio"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/chidorigafuchi/2026-12-01/20261201_150248.jpg",
+                      "thumb": "photos/tokyo/chidorigafuchi/2026-12-01/thumbs/20261201_150248.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/chidorigafuchi/2026-12-01/20261201_150338.jpg",
+                      "thumb": "photos/tokyo/chidorigafuchi/2026-12-01/thumbs/20261201_150338.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/chidorigafuchi/2026-12-01/20261201_150342.jpg",
+                      "thumb": "photos/tokyo/chidorigafuchi/2026-12-01/thumbs/20261201_150342.jpg"
+                    }
+                  ]
+                },
+                {
+                  "caption": {
+                    "en": "The moat in the afternoon sun",
+                    "ja": "午後の日差しのお堀",
+                    "es": "El foso bajo el sol de la tarde"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/chidorigafuchi/2026-12-01/20261201_151000.jpg",
+                      "thumb": "photos/tokyo/chidorigafuchi/2026-12-01/thumbs/20261201_151000.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/chidorigafuchi/2026-12-01/20261201_151032.jpg",
+                      "thumb": "photos/tokyo/chidorigafuchi/2026-12-01/thumbs/20261201_151032.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/chidorigafuchi/2026-12-01/20261201_151510.jpg",
+                  "thumb": "photos/tokyo/chidorigafuchi/2026-12-01/thumbs/20261201_151510.jpg",
+                  "caption": {
+                    "en": "Autumn trees on the path by the moat",
+                    "ja": "お堀沿いの道の秋の木々",
+                    "es": "Árboles de otoño en el camino junto al foso"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -4204,6 +4324,34 @@
                   }
                 }
               ]
+            },
+            {
+              "date": "2026-12-01",
+              "note": {
+                "en": "The end of the walk: along the moat to Yūrakuchō.",
+                "ja": "散歩のゴールはお堀沿いに有楽町まで。",
+                "es": "El final de la caminata: junto al foso hasta Yūrakuchō."
+              },
+              "photos": [
+                {
+                  "src": "photos/tokyo/hibiya/2026-12-01/20261201_192757.jpg",
+                  "thumb": "photos/tokyo/hibiya/2026-12-01/thumbs/20261201_192757.jpg",
+                  "caption": {
+                    "en": "The moat at night on the way to Yūrakuchō",
+                    "ja": "有楽町へ向かう途中の夜のお堀",
+                    "es": "El foso de noche, camino a Yūrakuchō"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/hibiya/2026-12-01/20261201_201223.jpg",
+                  "thumb": "photos/tokyo/hibiya/2026-12-01/thumbs/20261201_201223.jpg",
+                  "caption": {
+                    "en": "Tokyo Kotsu Kaikan in its Christmas lights",
+                    "ja": "クリスマスイルミネーションの東京交通会館",
+                    "es": "Tokyo Kotsu Kaikan con sus luces de Navidad"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -4338,6 +4486,113 @@
                       "thumb": "photos/tokyo/marunouchi/2026-11-21/thumbs/20261121_212808.jpg"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "date": "2026-12-01",
+              "note": {
+                "en": "Ginkgo lights on Gyōkō-dōri and the Christmas market, with a salted pretzel.",
+                "ja": "行幸通りのいちょうのライトアップとクリスマスマーケット。塩プレッツェルを片手に。",
+                "es": "Luces entre los ginkgos de Gyōkō-dōri y el mercado navideño, con un pretzel salado."
+              },
+              "photos": [
+                {
+                  "src": "photos/tokyo/marunouchi/2026-12-01/20261201_160130.jpg",
+                  "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_160130.jpg",
+                  "caption": {
+                    "en": "Marunouchi Naka-dōri in the late afternoon",
+                    "ja": "夕方の丸の内仲通り",
+                    "es": "Marunouchi Naka-dōri al final de la tarde"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "The ginkgo trees of Gyōkō-dōri, lit up at night",
+                    "ja": "夜にライトアップされた行幸通りのいちょう",
+                    "es": "Los ginkgos de Gyōkō-dōri, iluminados de noche"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/marunouchi/2026-12-01/20261201_185857.jpg",
+                      "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_185857.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/marunouchi/2026-12-01/20261201_190109.jpg",
+                      "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_190109.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/marunouchi/2026-12-01/20261201_190315.jpg",
+                  "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_190315.jpg",
+                  "caption": {
+                    "en": "A little dog in a frilly white dress at a photo shoot",
+                    "ja": "フリルの白いドレスで撮影中のわんちゃん",
+                    "es": "Un perrito con un vestido blanco de volantes en plena sesión de fotos"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/marunouchi/2026-12-01/20261201_190349.jpg",
+                  "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_190349.jpg",
+                  "caption": {
+                    "en": "A Harry Potter Christmas tree",
+                    "ja": "ハリー・ポッターのクリスマスツリー",
+                    "es": "Un árbol de Navidad de Harry Potter"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/marunouchi/2026-12-01/20261201_190804.jpg",
+                  "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_190804.jpg",
+                  "caption": {
+                    "en": "A stall at the Marunouchi Street Park Christmas Market",
+                    "ja": "丸の内ストリートパーク クリスマスマーケットの屋台",
+                    "es": "Un puesto del mercado navideño Marunouchi Street Park"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/marunouchi/2026-12-01/20261201_191011.jpg",
+                  "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_191011.jpg",
+                  "caption": {
+                    "en": "The market and the MARUNOUCHI TOKYO ring",
+                    "ja": "マーケットと「MARUNOUCHI TOKYO」のリング",
+                    "es": "El mercado y el aro de MARUNOUCHI TOKYO"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "A salted pretzel from the market",
+                    "ja": "マーケットの塩プレッツェル",
+                    "es": "Un pretzel salado del mercado"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/marunouchi/2026-12-01/20261201_191431.jpg",
+                      "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_191431.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/marunouchi/2026-12-01/20261201_191439.jpg",
+                      "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_191439.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/marunouchi/2026-12-01/20261201_192213.jpg",
+                  "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_192213.jpg",
+                  "caption": {
+                    "en": "Me and some giant feet on Gyōkō-dōri",
+                    "ja": "行幸通りで、大きな足と一緒に",
+                    "es": "Yo con unos pies gigantes en Gyōkō-dōri"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/marunouchi/2026-12-01/20261201_192309.jpg",
+                  "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_192309.jpg",
+                  "caption": {
+                    "en": "Gyōkō-dōri from the palace side",
+                    "ja": "皇居側から見た行幸通り",
+                    "es": "Gyōkō-dōri desde el lado del palacio"
+                  }
                 }
               ]
             }
@@ -4703,6 +4958,41 @@
                 "ja": "都庁の無料展望室へ。その後、隣の公園で桜を。",
                 "es": "Subí al mirador gratuito del Gobierno Metropolitano y luego vi cerezos en el parque de al lado."
               }
+            },
+            {
+              "date": "2026-12-05",
+              "note": {
+                "en": "Back at night for the projection mapping on the towers.",
+                "ja": "夜にふたたび。タワーのプロジェクションマッピングを見に。",
+                "es": "De vuelta de noche para ver la proyección sobre las torres."
+              },
+              "photos": [
+                {
+                  "caption": {
+                    "en": "Projection mapping on the Metropolitan Government Building",
+                    "ja": "都庁のプロジェクションマッピング",
+                    "es": "Proyección sobre el Edificio del Gobierno Metropolitano"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/tocho/2026-12-05/20261205_193054.jpg",
+                      "thumb": "photos/tokyo/tocho/2026-12-05/thumbs/20261205_193054.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/tocho/2026-12-05/20261205_193107.jpg",
+                      "thumb": "photos/tokyo/tocho/2026-12-05/thumbs/20261205_193107.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/tocho/2026-12-05/20261205_193243.jpg",
+                      "thumb": "photos/tokyo/tocho/2026-12-05/thumbs/20261205_193243.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/tocho/2026-12-05/20261205_193614.jpg",
+                      "thumb": "photos/tokyo/tocho/2026-12-05/thumbs/20261205_193614.jpg"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -6454,6 +6744,471 @@
                 "ja": "散歩のゴールはKITTEの屋上。東京駅を見下ろして。",
                 "es": "El final de la caminata: la azotea de KITTE, mirando la estación de Tokio."
               }
+            }
+          ]
+        },
+        {
+          "id": "hotel-new-otani",
+          "name": {
+            "en": "Hotel New Otani",
+            "ja": "ホテルニューオータニ",
+            "es": "Hotel New Otani"
+          },
+          "lat": 35.6806,
+          "lon": 139.7337,
+          "visits": [
+            {
+              "date": "2026-12-01",
+              "note": {
+                "en": "The start of a long day: from Nagatachō Station across the bridge to a buffet lunch in the hotel's tower restaurant, then on foot to the palace, Marunouchi and Tokyo Station.",
+                "ja": "長い一日のはじまり。永田町駅から橋を渡ってホテルのタワーレストランでビュッフェランチ。そのあと歩いて皇居、丸の内、東京駅へ。",
+                "es": "El inicio de un día largo: de la estación Nagatachō, cruzando el puente, a un buffet en el restaurante de la torre del hotel, y luego a pie al palacio, Marunouchi y la estación de Tokio."
+              },
+              "photos": [
+                {
+                  "src": "photos/tokyo/hotel-new-otani/2026-12-01/20261201_112346.jpg",
+                  "thumb": "photos/tokyo/hotel-new-otani/2026-12-01/thumbs/20261201_112346.jpg",
+                  "caption": {
+                    "en": "Benkei Moat, seen from the bridge on the way",
+                    "ja": "途中の橋から見た弁慶堀",
+                    "es": "El foso Benkei, visto desde el puente de camino"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/hotel-new-otani/2026-12-01/20261201_112851.jpg",
+                  "thumb": "photos/tokyo/hotel-new-otani/2026-12-01/thumbs/20261201_112851.jpg",
+                  "caption": {
+                    "en": "The Garden Court entrance, with its Christmas tree",
+                    "ja": "クリスマスツリーのあるガーデンコートの入口",
+                    "es": "La entrada de Garden Court, con su árbol de Navidad"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "The view from the tower restaurant, all the way to Shinjuku",
+                    "ja": "タワーレストランからの眺め。新宿まで見渡せる",
+                    "es": "La vista desde el restaurante de la torre, hasta Shinjuku"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/hotel-new-otani/2026-12-01/20261201_120845.jpg",
+                      "thumb": "photos/tokyo/hotel-new-otani/2026-12-01/thumbs/20261201_120845.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/hotel-new-otani/2026-12-01/20261201_121012.jpg",
+                      "thumb": "photos/tokyo/hotel-new-otani/2026-12-01/thumbs/20261201_121012.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/hotel-new-otani/2026-12-01/20261201_122738.jpg",
+                  "thumb": "photos/tokyo/hotel-new-otani/2026-12-01/thumbs/20261201_122738.jpg",
+                  "caption": {
+                    "en": "Buffet lunch with a view",
+                    "ja": "眺めのいいビュッフェランチ",
+                    "es": "Buffet con vista"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "east-gardens",
+          "name": {
+            "en": "Imperial Palace East Gardens",
+            "ja": "皇居東御苑",
+            "es": "Jardines del Este del Palacio Imperial"
+          },
+          "lat": 35.6855,
+          "lon": 139.7565,
+          "visits": [
+            {
+              "date": "2026-12-01",
+              "note": {
+                "en": "I meant to go in through Inui Gate, but it was already too late, so I went into the East Gardens instead before they closed.",
+                "ja": "乾門から入るつもりが時間に間に合わず、代わりに閉園前の東御苑へ。",
+                "es": "Quería entrar por la puerta Inui, pero ya era tarde, así que entré a los Jardines del Este antes de que cerraran."
+              },
+              "photos": [
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_152406.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_152406.jpg",
+                  "caption": {
+                    "en": "The path to Kitahanebashi Gate",
+                    "ja": "北桔橋門へ続く道",
+                    "es": "El camino hacia la puerta Kitahanebashi"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "Kitahanebashi Gate, the north entrance",
+                    "ja": "北の入口、北桔橋門",
+                    "es": "La puerta Kitahanebashi, la entrada norte"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_152426.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_152426.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_152437.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_152437.jpg"
+                    }
+                  ]
+                },
+                {
+                  "caption": {
+                    "en": "The moat below the bridge, against the sun",
+                    "ja": "逆光の橋の下のお堀",
+                    "es": "El foso bajo el puente, a contraluz"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_152445.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_152445.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_152454.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_152454.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_152519.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_152519.jpg",
+                  "caption": {
+                    "en": "The stone base of the old castle keep",
+                    "ja": "天守台の石垣",
+                    "es": "La base de piedra de la antigua torre del castillo"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "The wide Honmaru lawn",
+                    "ja": "広い本丸の芝生",
+                    "es": "El amplio césped de Honmaru"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_152711.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_152711.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_152807.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_152807.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_152756.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_152756.jpg",
+                  "caption": {
+                    "en": "Tōkagakudō, the music hall",
+                    "ja": "桃華楽堂",
+                    "es": "Tōkagakudō, la sala de música"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_153116.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_153116.jpg",
+                  "caption": {
+                    "en": "A pine-lined path",
+                    "ja": "松並木の道",
+                    "es": "Un camino entre pinos"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_153453.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_153453.jpg",
+                  "caption": {
+                    "en": "Bare trees at the edge of the lawn",
+                    "ja": "芝生の端の冬木立",
+                    "es": "Árboles sin hojas al borde del césped"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "Persimmons in the garden of old fruit varieties",
+                    "ja": "果樹古品種園の柿",
+                    "es": "Caquis en el huerto de variedades antiguas de frutas"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_153615.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_153615.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_153630.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_153630.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_153645.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_153645.jpg"
+                    }
+                  ]
+                },
+                {
+                  "caption": {
+                    "en": "Citrus trees in the same garden",
+                    "ja": "同じ園の柑橘の木",
+                    "es": "Cítricos en el mismo huerto"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_153741.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_153741.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_153837.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_153837.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_154036.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_154036.jpg",
+                  "caption": {
+                    "en": "Fujimi-yagura, an old watchtower of Edo Castle",
+                    "ja": "江戸城の富士見櫓",
+                    "es": "Fujimi-yagura, una antigua torre de vigilancia del castillo de Edo"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_154450.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_154450.jpg",
+                  "caption": {
+                    "en": "Sasanqua camellias in bloom",
+                    "ja": "咲き誇るサザンカ",
+                    "es": "Camelias sasanqua en flor"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_154621.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_154621.jpg",
+                  "caption": {
+                    "en": "Hyakunin-bansho, the old guardhouse",
+                    "ja": "百人番所",
+                    "es": "Hyakunin-bansho, la antigua casa de guardia"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_154641.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_154641.jpg",
+                  "caption": {
+                    "en": "Ōbansho, another guardhouse",
+                    "ja": "大番所",
+                    "es": "Ōbansho, otra casa de guardia"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_155241.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_155241.jpg",
+                  "caption": {
+                    "en": "Leaving through Ōte-mon Gate",
+                    "ja": "大手門から外へ",
+                    "es": "Saliendo por la puerta Ōte-mon"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/east-gardens/2026-12-01/20261201_155252.jpg",
+                  "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_155252.jpg",
+                  "caption": {
+                    "en": "Marunouchi through the gate",
+                    "ja": "門の向こうの丸の内",
+                    "es": "Marunouchi a través de la puerta"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "Willows by the moat, below the Marunouchi towers",
+                    "ja": "丸の内のビルを背にしたお堀の柳",
+                    "es": "Sauces junto al foso, bajo las torres de Marunouchi"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_155303.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_155303.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/east-gardens/2026-12-01/20261201_155307.jpg",
+                      "thumb": "photos/tokyo/east-gardens/2026-12-01/thumbs/20261201_155307.jpg"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "suica-penguin-park",
+          "name": {
+            "en": "Suica's Penguin Park",
+            "ja": "Suicaのペンギン広場",
+            "es": "Plaza del pingüino de Suica"
+          },
+          "lat": 35.6878,
+          "lon": 139.7013,
+          "visits": [
+            {
+              "date": "2026-12-05",
+              "note": {
+                "en": "The start of an evening in Shinjuku: Suica's penguin park, tsukemen at Fūunji, the Metropolitan Government Building, the Sumitomo Building and the park next to them.",
+                "ja": "新宿の夜のはじまり。Suicaのペンギン広場、風雲児のつけ麺、都庁、住友ビル、そして隣の公園へ。",
+                "es": "El inicio de una noche en Shinjuku: la plaza del pingüino de Suica, tsukemen en Fūunji, el Gobierno Metropolitano, el edificio Sumitomo y el parque de al lado."
+              },
+              "photos": [
+                {
+                  "src": "photos/tokyo/suica-penguin-park/2026-12-05/20261205_163139.jpg",
+                  "thumb": "photos/tokyo/suica-penguin-park/2026-12-05/thumbs/20261205_163139.jpg",
+                  "caption": {
+                    "en": "Suica's Penguin Park, with the Docomo Tower behind",
+                    "ja": "ドコモタワーを背にしたSuicaのペンギン広場",
+                    "es": "La plaza del pingüino de Suica, con la torre Docomo detrás"
+                  }
+                },
+                {
+                  "caption": {
+                    "en": "Trains below and the Docomo Tower at sunset",
+                    "ja": "夕暮れの線路とドコモタワー",
+                    "es": "Trenes abajo y la torre Docomo al atardecer"
+                  },
+                  "shots": [
+                    {
+                      "src": "photos/tokyo/suica-penguin-park/2026-12-05/20261205_163232.jpg",
+                      "thumb": "photos/tokyo/suica-penguin-park/2026-12-05/thumbs/20261205_163232.jpg"
+                    },
+                    {
+                      "src": "photos/tokyo/suica-penguin-park/2026-12-05/20261205_163559.jpg",
+                      "thumb": "photos/tokyo/suica-penguin-park/2026-12-05/thumbs/20261205_163559.jpg"
+                    }
+                  ]
+                },
+                {
+                  "src": "photos/tokyo/suica-penguin-park/2026-12-05/20261205_163742.jpg",
+                  "thumb": "photos/tokyo/suica-penguin-park/2026-12-05/thumbs/20261205_163742.jpg",
+                  "caption": {
+                    "en": "The SHINJUKU sign with the penguins",
+                    "ja": "ペンギンと「SHINJUKU」のサイン",
+                    "es": "El letrero SHINJUKU con los pingüinos"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/suica-penguin-park/2026-12-05/20261205_163830.jpg",
+                  "thumb": "photos/tokyo/suica-penguin-park/2026-12-05/thumbs/20261205_163830.jpg",
+                  "caption": {
+                    "en": "The Suica penguin statue",
+                    "ja": "Suicaのペンギン像",
+                    "es": "La estatua del pingüino de Suica"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fuunji",
+          "name": {
+            "en": "Fūunji",
+            "ja": "風雲児",
+            "es": "Fūunji"
+          },
+          "lat": 35.6857,
+          "lon": 139.6985,
+          "visits": [
+            {
+              "date": "2026-12-05",
+              "photos": [
+                {
+                  "src": "photos/tokyo/fuunji/2026-12-05/20261205_190604.jpg",
+                  "thumb": "photos/tokyo/fuunji/2026-12-05/thumbs/20261205_190604.jpg",
+                  "caption": {
+                    "en": "Tsukemen at Fūunji",
+                    "ja": "風雲児のつけ麺",
+                    "es": "Tsukemen en Fūunji"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shinjuku-sumitomo-building",
+          "name": {
+            "en": "Shinjuku Sumitomo Building",
+            "ja": "新宿住友ビル",
+            "es": "Edificio Sumitomo de Shinjuku"
+          },
+          "lat": 35.6915,
+          "lon": 139.6945,
+          "visits": [
+            {
+              "date": "2026-12-05",
+              "note": {
+                "en": "The Christmas display under the glass roof of the Sumitomo Building.",
+                "ja": "住友ビルのガラス屋根の下のクリスマス装飾。",
+                "es": "La decoración navideña bajo el techo de vidrio del edificio Sumitomo."
+              },
+              "photos": [
+                {
+                  "src": "photos/tokyo/shinjuku-sumitomo-building/2026-12-05/20261205_194118.jpg",
+                  "thumb": "photos/tokyo/shinjuku-sumitomo-building/2026-12-05/thumbs/20261205_194118.jpg",
+                  "caption": {
+                    "en": "A Christmas tree of white roses",
+                    "ja": "白いバラのクリスマスツリー",
+                    "es": "Un árbol de Navidad de rosas blancas"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/shinjuku-sumitomo-building/2026-12-05/20261205_194148.jpg",
+                  "thumb": "photos/tokyo/shinjuku-sumitomo-building/2026-12-05/thumbs/20261205_194148.jpg",
+                  "caption": {
+                    "en": "Giant white roses and glowing arches",
+                    "ja": "大きな白いバラと光るアーチ",
+                    "es": "Rosas blancas gigantes y arcos de luz"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shinjuku-central-park",
+          "name": {
+            "en": "Shinjuku Central Park",
+            "ja": "新宿中央公園",
+            "es": "Parque Central de Shinjuku"
+          },
+          "lat": 35.6893,
+          "lon": 139.6886,
+          "visits": [
+            {
+              "date": "2026-12-05",
+              "note": {
+                "en": "The end of the evening, in the park beside the Metropolitan Government Building.",
+                "ja": "夜のおわりは都庁の隣の公園で。",
+                "es": "El final de la noche, en el parque junto al Gobierno Metropolitano."
+              },
+              "photos": [
+                {
+                  "src": "photos/tokyo/shinjuku-central-park/2026-12-05/20261205_194837.jpg",
+                  "thumb": "photos/tokyo/shinjuku-central-park/2026-12-05/thumbs/20261205_194837.jpg",
+                  "caption": {
+                    "en": "An evening path in the park",
+                    "ja": "夜の公園の小道",
+                    "es": "Un sendero nocturno en el parque"
+                  }
+                },
+                {
+                  "src": "photos/tokyo/shinjuku-central-park/2026-12-05/20261205_194918.jpg",
+                  "thumb": "photos/tokyo/shinjuku-central-park/2026-12-05/thumbs/20261205_194918.jpg",
+                  "caption": {
+                    "en": "The Metropolitan Government Building, glowing red",
+                    "ja": "赤く光る都庁",
+                    "es": "El Gobierno Metropolitano, iluminado de rojo"
+                  }
+                }
+              ]
             }
           ]
         }

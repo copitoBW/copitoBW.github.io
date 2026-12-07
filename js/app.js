@@ -683,8 +683,13 @@
     }
     const add = (list, kind, href, titleOf) => {
       for (const e of list || []) {
-        const photo = (e.photos || []).flatMap(shotsOf)[0];
-        if (photo && isoDay(e.date)) items.push({ date: e.date, tie: fileKey(photo), photo, title: titleOf(e), kind, href: e.id ? `${href}?entry=${encodeURIComponent(e.id)}` : href });
+        const shots = (e.photos || []).flatMap(shotsOf);
+        if (!shots.length || !isoDay(e.date)) continue;
+        // A revisit (photos dated after the entry, like a new bowl at the same shop) counts as new.
+        const later = shots.filter((p) => isoDay(p.date) && p.date > e.date).sort((a, b) => b.date.localeCompare(a.date));
+        const photo = later[0] || shots[0], date = later.length ? photo.date : e.date;
+        const title = later.length ? loc(e.shop) || titleOf(e) : titleOf(e);
+        items.push({ date, tie: fileKey(photo), photo, title, kind, href: e.id ? `${href}?entry=${encodeURIComponent(e.id)}` : href });
       }
     };
     if (FOOD) add(FOOD.entries, t("navFood"), "#/food", (e) => loc(e.dish) || loc(e.shop));

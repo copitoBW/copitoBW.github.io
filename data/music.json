@@ -141,9 +141,9 @@
       "mood": "road",
       "color": "gold",
       "title": {
-        "en": "From the passenger seat",
-        "ja": "助手席のサウンドトラック",
-        "es": "Desde el asiento del copiloto"
+        "en": "On the road",
+        "ja": "オン・ザ・ロード",
+        "es": "En la carretera"
       },
       "note": {
         "en": "I don't drive, so this is for when I'm the copilot.",

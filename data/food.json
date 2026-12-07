@@ -242,9 +242,9 @@
         "es": "Caldo espeso de cerdo y pescado con huevos, chashu, menma, nori y un naruto rosado."
       },
       "placeNote": {
-        "en": "My first ramen, in February 2023. I came back for the same bowl in December 2024.",
-        "ja": "2023年2月、はじめてのラーメン。2024年12月に同じ一杯を食べに再訪。",
-        "es": "Mi primer ramen, en febrero de 2023. Volví por el mismo plato en diciembre de 2024."
+        "en": "My first ramen, in February 2023. I came back for the same bowl in December 2024, and again in December 2026 for a limited garlic ramen, with back fat and fried leeks.",
+        "ja": "2023年2月、はじめてのラーメン。2024年12月に同じ一杯を食べに再訪。2026年12月には背脂と揚げネギ入りの期間限定ガーリックらー麺を食べに。",
+        "es": "Mi primer ramen, en febrero de 2023. Volví por el mismo plato en diciembre de 2024, y otra vez en diciembre de 2026 por un ramen de ajo de edición limitada, con grasa de cerdo y puerro frito."
       },
       "perks": [],
       "photos": [
@@ -267,6 +267,26 @@
             "es": "De vuelta en Ikaruga"
           },
           "date": "2024-12-28"
+        },
+        {
+          "src": "photos/tokyo/ramen-street/2026-12-01/20261201_180900.jpg",
+          "thumb": "photos/tokyo/ramen-street/2026-12-01/thumbs/20261201_180900.jpg",
+          "caption": {
+            "en": "Back for the limited garlic ramen",
+            "ja": "期間限定のガーリックらー麺を食べに再訪",
+            "es": "De vuelta por el ramen de ajo de edición limitada"
+          },
+          "date": "2026-12-01"
+        },
+        {
+          "src": "photos/tokyo/ramen-street/2026-12-01/20261201_182444.jpg",
+          "thumb": "photos/tokyo/ramen-street/2026-12-01/thumbs/20261201_182444.jpg",
+          "caption": {
+            "en": "The poster for the limited bowls",
+            "ja": "期間限定メニューのポスター",
+            "es": "El cartel de los platos de edición limitada"
+          },
+          "date": "2026-12-01"
         }
       ]
     },
@@ -2731,6 +2751,102 @@
             "en": "Tonkotsu ramen",
             "ja": "とんこつラーメン",
             "es": "Ramen tonkotsu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "starbucks-tokyo-station",
+      "category": "sweets",
+      "style": {
+        "en": "Café",
+        "ja": "カフェ",
+        "es": "Café"
+      },
+      "shop": {
+        "en": "Starbucks, Tokyo Station",
+        "ja": "スターバックス 東京駅",
+        "es": "Starbucks, estación de Tokio"
+      },
+      "dish": {
+        "en": "Dark Mocha Chip Frappuccino and berry cake",
+        "ja": "ダークモカチップフラペチーノとベリーのケーキ",
+        "es": "Dark Mocha Chip Frappuccino y pastel de frutos rojos"
+      },
+      "area": {
+        "en": "Tokyo Station, Tokyo",
+        "ja": "東京・東京駅",
+        "es": "Estación de Tokio, Tokio"
+      },
+      "date": "2026-12-01",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "A chocolate frappuccino with whipped cream and cocoa on top, and a slice of cake full of red berries.",
+        "ja": "ホイップとココアをのせたチョコのフラペチーノと、赤いベリーたっぷりのケーキ。",
+        "es": "Un frappuccino de chocolate con crema y cacao encima, y una porción de pastel lleno de frutos rojos."
+      },
+      "placeNote": {
+        "en": "A sweet break on the north side of Tokyo Station, after the East Gardens and Marunouchi.",
+        "ja": "東御苑と丸の内を歩いたあと、東京駅の北側でひと休み。",
+        "es": "Una pausa dulce en el lado norte de la estación de Tokio, después de los Jardines del Este y Marunouchi."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/tokyo-station/2026-12-01/20261201_163001.jpg",
+          "thumb": "photos/tokyo/tokyo-station/2026-12-01/thumbs/20261201_163001.jpg",
+          "caption": {
+            "en": "Frappuccino and berry cake",
+            "ja": "フラペチーノとベリーのケーキ",
+            "es": "Frappuccino y pastel de frutos rojos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuunji-shinjuku",
+      "category": "ramen",
+      "style": {
+        "en": "Tsukemen",
+        "ja": "つけ麺",
+        "es": "Tsukemen"
+      },
+      "shop": {
+        "en": "Fūunji",
+        "ja": "風雲児",
+        "es": "Fūunji"
+      },
+      "dish": {
+        "en": "Tsukemen",
+        "ja": "つけ麺",
+        "es": "Tsukemen"
+      },
+      "area": {
+        "en": "Shinjuku, Tokyo",
+        "ja": "東京・新宿",
+        "es": "Shinjuku, Tokio"
+      },
+      "date": "2026-12-05",
+      "mapsUrl": "",
+      "tastingNote": {
+        "en": "Thick noodles on the side and a rich chicken and fish dipping broth with chashu, a soft egg and nori.",
+        "ja": "太麺と、チャーシュー・味玉・海苔の入った濃厚な鶏魚介のつけ汁。",
+        "es": "Fideos gruesos aparte y un caldo espeso de pollo y pescado para mojar, con chashu, huevo y nori."
+      },
+      "placeNote": {
+        "en": "Between Suica's penguin park and the lights at the Metropolitan Government Building.",
+        "ja": "Suicaのペンギン広場と都庁のライトアップのあいだに。",
+        "es": "Entre la plaza del pingüino de Suica y las luces del Gobierno Metropolitano."
+      },
+      "perks": [],
+      "photos": [
+        {
+          "src": "photos/tokyo/fuunji/2026-12-05/20261205_190604.jpg",
+          "thumb": "photos/tokyo/fuunji/2026-12-05/thumbs/20261205_190604.jpg",
+          "caption": {
+            "en": "Tsukemen with egg and chashu",
+            "ja": "味玉とチャーシューのつけ麺",
+            "es": "Tsukemen con huevo y chashu"
           }
         }
       ]

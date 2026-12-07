@@ -8,6 +8,82 @@
   ],
   "entries": [
     {
+      "id": "marunouchi-christmas-market-2026",
+      "category": "holidays",
+      "tag": { "en": "Christmas", "ja": "クリスマス", "es": "Navidad" },
+      "title": {
+        "en": "Marunouchi Street Park Christmas Market",
+        "ja": "丸の内ストリートパーク クリスマスマーケット",
+        "es": "Mercado navideño Marunouchi Street Park"
+      },
+      "place": {
+        "en": "Marunouchi, Tokyo",
+        "ja": "東京・丸の内",
+        "es": "Marunouchi, Tokio"
+      },
+      "date": "2026-12-01",
+      "note": {
+        "en": "Wooden stalls under the lit-up ginkgo trees near Tokyo Station. I had a salted pretzel and walked past a Harry Potter Christmas tree.",
+        "ja": "東京駅近く、ライトアップされたいちょうの下に並ぶ木の屋台。塩プレッツェルを食べて、ハリー・ポッターのクリスマスツリーも見ました。",
+        "es": "Puestos de madera bajo los ginkgos iluminados cerca de la estación de Tokio. Comí un pretzel salado y pasé junto a un árbol de Navidad de Harry Potter."
+      },
+      "highlights": [
+        {
+          "en": "Salted pretzel",
+          "ja": "塩プレッツェル",
+          "es": "Pretzel salado"
+        },
+        {
+          "en": "Harry Potter tree",
+          "ja": "ハリー・ポッターのツリー",
+          "es": "Árbol de Harry Potter"
+        },
+        {
+          "en": "Ginkgo lights",
+          "ja": "いちょうのライトアップ",
+          "es": "Ginkgos iluminados"
+        }
+      ],
+      "photos": [
+        {
+          "src": "photos/tokyo/marunouchi/2026-12-01/20261201_190804.jpg",
+          "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_190804.jpg",
+          "caption": {
+            "en": "A market stall",
+            "ja": "マーケットの屋台",
+            "es": "Un puesto del mercado"
+          }
+        },
+        {
+          "src": "photos/tokyo/marunouchi/2026-12-01/20261201_191011.jpg",
+          "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_191011.jpg",
+          "caption": {
+            "en": "The market under the ginkgo lights",
+            "ja": "いちょうのライトアップの下のマーケット",
+            "es": "El mercado bajo los ginkgos iluminados"
+          }
+        },
+        {
+          "src": "photos/tokyo/marunouchi/2026-12-01/20261201_190349.jpg",
+          "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_190349.jpg",
+          "caption": {
+            "en": "A Harry Potter Christmas tree",
+            "ja": "ハリー・ポッターのクリスマスツリー",
+            "es": "Un árbol de Navidad de Harry Potter"
+          }
+        },
+        {
+          "src": "photos/tokyo/marunouchi/2026-12-01/20261201_191439.jpg",
+          "thumb": "photos/tokyo/marunouchi/2026-12-01/thumbs/20261201_191439.jpg",
+          "caption": {
+            "en": "A salted pretzel",
+            "ja": "塩プレッツェル",
+            "es": "Un pretzel salado"
+          }
+        }
+      ]
+    },
+    {
       "id": "tokyo-midtown-christmas-2026",
       "category": "holidays",
       "tag": { "en": "Christmas", "ja": "クリスマス", "es": "Navidad" },
