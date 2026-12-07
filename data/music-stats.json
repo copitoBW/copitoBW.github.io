@@ -1,6 +1,6 @@
 {
   "since": "2023-02",
-  "updated": "2026-11-29",
+  "updated": "2026-12-07",
   "topSongs": [
     {
       "title": "Love Runs Out",
@@ -15,32 +15,32 @@
       "artist": "Muse"
     },
     {
-      "title": "恋する惑星「アナタ」",
-      "artist": "Ai Tomioka"
-    },
-    {
       "title": "Lay All Your Love On Me",
       "artist": "ABBA"
+    },
+    {
+      "title": "恋する惑星「アナタ」",
+      "artist": "Ai Tomioka"
     },
     {
       "title": "Given Up",
       "artist": "Linkin Park"
     },
     {
-      "title": "Shinunoga E-Wa",
-      "artist": "Fujii Kaze"
+      "title": "King For A Day",
+      "artist": "Pierce The Veil"
     },
     {
       "title": "Hoy Quiero",
       "artist": "Adammo"
     },
     {
-      "title": "Plug In Baby (XX Anniversary RemiXX)",
-      "artist": "Muse"
+      "title": "Shinunoga E-Wa",
+      "artist": "Fujii Kaze"
     },
     {
-      "title": "King For A Day",
-      "artist": "Pierce The Veil"
+      "title": "Plug In Baby (XX Anniversary RemiXX)",
+      "artist": "Muse"
     }
   ],
   "topArtists": [
@@ -315,12 +315,12 @@
           "artist": "Ai Tomioka"
         },
         {
-          "title": "newsong",
-          "artist": "tacica"
-        },
-        {
           "title": "Lay All Your Love On Me",
           "artist": "ABBA"
+        },
+        {
+          "title": "newsong",
+          "artist": "tacica"
         },
         {
           "title": "Tres",
@@ -345,12 +345,12 @@
           "country": "United States"
         },
         {
-          "artist": "Taylor Swift",
-          "country": "United States"
-        },
-        {
           "artist": "Vaundy",
           "country": "Japan"
+        },
+        {
+          "artist": "Taylor Swift",
+          "country": "United States"
         }
       ]
     }
