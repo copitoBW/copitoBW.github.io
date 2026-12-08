@@ -5437,66 +5437,6 @@
           ]
         },
         {
-          "id": "mutekiya",
-          "name": {
-            "en": "Mutekiya ramen, Ikebukuro",
-            "ja": "無敵家（池袋）",
-            "es": "Ramen Mutekiya, Ikebukuro"
-          },
-          "lat": 35.729,
-          "lon": 139.7128,
-          "visits": [
-            {
-              "date": "2026-07-30",
-              "photos": [
-                {
-                  "src": "photos/tokyo/mutekiya/2026-07-30/20260730_204106.jpg",
-                  "thumb": "photos/tokyo/mutekiya/2026-07-30/thumbs/20260730_204106.jpg",
-                  "caption": {
-                    "en": "Mutekiya's famous tonkotsu ramen",
-                    "ja": "無敵家の豚骨ラーメン",
-                    "es": "El famoso ramen tonkotsu de Mutekiya"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "oreryu-shio-ramen",
-          "name": {
-            "en": "Oreryū Shio Ramen, Shibuya",
-            "ja": "俺流塩らーめん（渋谷）",
-            "es": "Oreryū Shio Ramen, Shibuya"
-          },
-          "lat": 35.6648,
-          "lon": 139.6985,
-          "visits": [
-            {
-              "date": "2026-11-28",
-              "photos": [
-                {
-                  "caption": {
-                    "en": "Shio ramen at Oreryū",
-                    "ja": "俺流塩らーめんの一杯",
-                    "es": "Ramen shio en Oreryū"
-                  },
-                  "shots": [
-                    {
-                      "src": "photos/tokyo/oreryu-shio-ramen/2026-11-28/20261128_204232.jpg",
-                      "thumb": "photos/tokyo/oreryu-shio-ramen/2026-11-28/thumbs/20261128_204232.jpg"
-                    },
-                    {
-                      "src": "photos/tokyo/oreryu-shio-ramen/2026-11-28/20261128_204238.jpg",
-                      "thumb": "photos/tokyo/oreryu-shio-ramen/2026-11-28/thumbs/20261128_204238.jpg"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "pokepark-kanto",
           "name": {
             "en": "PokéPark Kanto",
@@ -7107,32 +7047,6 @@
           ]
         },
         {
-          "id": "fuunji",
-          "name": {
-            "en": "Fūunji",
-            "ja": "風雲児",
-            "es": "Fūunji"
-          },
-          "lat": 35.6857,
-          "lon": 139.6985,
-          "visits": [
-            {
-              "date": "2026-12-05",
-              "photos": [
-                {
-                  "src": "photos/tokyo/fuunji/2026-12-05/20261205_190604.jpg",
-                  "thumb": "photos/tokyo/fuunji/2026-12-05/thumbs/20261205_190604.jpg",
-                  "caption": {
-                    "en": "Tsukemen at Fūunji",
-                    "ja": "風雲児のつけ麺",
-                    "es": "Tsukemen en Fūunji"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "shinjuku-sumitomo-building",
           "name": {
             "en": "Shinjuku Sumitomo Building",
@@ -8477,37 +8391,6 @@
                   }
                 }
               ]
-            }
-          ]
-        },
-        {
-          "id": "ramen-torisetsu",
-          "name": {
-            "en": "Ramen Factory Torisetsu, Shin-Yurigaoka",
-            "ja": "ラーメンファクトリー トリセツ（新百合ヶ丘）",
-            "es": "Ramen Factory Torisetsu, Shin-Yurigaoka"
-          },
-          "lat": 35.6032,
-          "lon": 139.5081,
-          "visits": [
-            {
-              "date": "2026-08-01",
-              "photos": [
-                {
-                  "src": "photos/kanagawa/ramen-torisetsu/2026-08-01/20260801_201959.jpg",
-                  "thumb": "photos/kanagawa/ramen-torisetsu/2026-08-01/thumbs/20260801_201959.jpg",
-                  "caption": {
-                    "en": "Creamy chicken paitan ramen",
-                    "ja": "濃厚鶏白湯ラーメン",
-                    "es": "Ramen paitan de pollo cremoso"
-                  }
-                }
-              ],
-              "note": {
-                "en": "Dinner on the way home from PokéPark.",
-                "ja": "ポケパークの帰りに夕食。",
-                "es": "Cena de regreso de PokéPark."
-              }
             }
           ]
         }
@@ -10522,40 +10405,6 @@
                     {
                       "src": "photos/nara/kasuga-taisha/2026-05-16/20260516_115049.jpg",
                       "thumb": "photos/nara/kasuga-taisha/2026-05-16/thumbs/20260516_115049.jpg"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "nakatanidou",
-          "name": {
-            "en": "Nakatanidou",
-            "ja": "中谷堂",
-            "es": "Nakatanidou"
-          },
-          "lat": 34.6823,
-          "lon": 135.8277,
-          "visits": [
-            {
-              "date": "2026-05-16",
-              "photos": [
-                {
-                  "caption": {
-                    "en": "Fresh yomogi mochi",
-                    "ja": "つきたてのよもぎ餅",
-                    "es": "Mochi de yomogi recién hecho"
-                  },
-                  "shots": [
-                    {
-                      "src": "photos/nara/nakatanidou/2026-05-16/20260516_125244.jpg",
-                      "thumb": "photos/nara/nakatanidou/2026-05-16/thumbs/20260516_125244.jpg"
-                    },
-                    {
-                      "src": "photos/nara/nakatanidou/2026-05-16/20260516_125301.jpg",
-                      "thumb": "photos/nara/nakatanidou/2026-05-16/thumbs/20260516_125301.jpg"
                     }
                   ]
                 }

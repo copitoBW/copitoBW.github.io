@@ -667,7 +667,7 @@
         if (!isoDay(v.date)) continue;
         const photos = (v.photos || []).flatMap(shotsOf).filter((p) => !p.test);
         if (!photos.length) continue;
-        out.push({ spot: s, date: v.date, photo: photos[0], tie: photos.map(fileKey).sort().pop() });
+        out.push({ spot: s, date: v.date, photo: photos[0], tie: photos.map(fileKey).sort().pop(), srcs: photos.map((p) => p.src) });
       }
     }
     return out.sort(byNewest);
@@ -677,7 +677,7 @@
     for (const c of Object.values(C)) {
       for (const [slug, place] of c.visited) {
         for (const m of placeMoments(place)) {
-          items.push({ ...m, title: loc(m.spot.name), kind: regionName(c.R[slug]), href: momentHref(c, slug, m.spot.id, m.date) });
+          items.push({ ...m, trip: true, title: loc(m.spot.name), kind: regionName(c.R[slug]), href: momentHref(c, slug, m.spot.id, m.date) });
         }
       }
     }
@@ -689,12 +689,21 @@
         const later = shots.filter((p) => isoDay(p.date) && p.date > e.date).sort((a, b) => b.date.localeCompare(a.date));
         const photo = later[0] || shots[0], date = later.length ? photo.date : e.date;
         const title = later.length ? loc(e.shop) || titleOf(e) : titleOf(e);
-        items.push({ date, tie: fileKey(photo), photo, title, kind, href: e.id ? `${href}?entry=${encodeURIComponent(e.id)}` : href });
+        items.push({ date, tie: fileKey(photo), photo, title, kind, srcs: shots.map((p) => p.src), href: e.id ? `${href}?entry=${encodeURIComponent(e.id)}` : href });
       }
     };
     if (FOOD) add(FOOD.entries, t("navFood"), "#/food", (e) => loc(e.dish) || loc(e.shop));
     if (EVENTS) add(EVENTS.entries, t("navEvents"), "#/events", (e) => loc(e.title));
-    return items.sort(byNewest).slice(0, limit);
+    // Food and event entries often reuse a trip visit's photos (a ramen shop, a Christmas
+    // market). Show that moment once: the entry wins over the trip visit it shares photos with,
+    // and no photo appears on two cards.
+    const entrySrcs = new Set(items.filter((it) => !it.trip).flatMap((it) => it.srcs));
+    const seen = new Set();
+    return items
+      .filter((it) => !(it.trip && it.srcs.some((s) => entrySrcs.has(s))))
+      .sort(byNewest)
+      .filter((it) => !seen.has(it.photo.src) && seen.add(it.photo.src))
+      .slice(0, limit);
   }
   const musicReady = () => !!(MUSIC && !MUSIC.draft && ((MUSIC.onRepeat || []).length || (MUSIC.playlists || []).length));
 

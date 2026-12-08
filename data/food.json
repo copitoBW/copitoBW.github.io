@@ -802,6 +802,15 @@
             "ja": "デックスで白いクリームうどん",
             "es": "Udon con espuma en DECKS"
           }
+        },
+        {
+          "src": "photos/tokyo/odaiba/2026-08-04/20260804_154536.jpg",
+          "thumb": "photos/tokyo/odaiba/2026-08-04/thumbs/20260804_154536.jpg",
+          "caption": {
+            "en": "All mixed in",
+            "ja": "全部まぜて",
+            "es": "Todo mezclado"
+          }
         }
       ]
     },
@@ -1202,6 +1211,15 @@
         {
           "src": "photos/nara/nakatanidou/2026-05-16/20260516_125244.jpg",
           "thumb": "photos/nara/nakatanidou/2026-05-16/thumbs/20260516_125244.jpg",
+          "caption": {
+            "en": "Fresh yomogi mochi",
+            "ja": "つきたてのよもぎ餅",
+            "es": "Mochi de yomogi recién hecho"
+          }
+        },
+        {
+          "src": "photos/nara/nakatanidou/2026-05-16/20260516_125301.jpg",
+          "thumb": "photos/nara/nakatanidou/2026-05-16/thumbs/20260516_125301.jpg",
           "caption": {
             "en": "Fresh yomogi mochi",
             "ja": "つきたてのよもぎ餅",
