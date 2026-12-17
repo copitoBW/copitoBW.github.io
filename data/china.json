@@ -2,6 +2,13 @@
   "places": [
     {
       "region": "beijing",
+      "zoom": "beijing",
+      "zoomBox": [116.24, 39.86, 116.46, 40.02],
+      "zoomLabel": {
+        "en": "Beijing city center",
+        "ja": "北京市内",
+        "es": "Centro de Pekín"
+      },
       "note": {
         "en": "Hutongs, the Summer Palace, the Great Wall, the Forbidden City, the Temple of Heaven and the lakes of Shichahai.",
         "ja": "胡同、頤和園、万里の長城、故宮、天壇、そして什刹海の湖。",
@@ -1910,6 +1917,13 @@
     },
     {
       "region": "shanghai",
+      "zoom": "shanghai",
+      "zoomBox": [121.42, 31.19, 121.54, 31.27],
+      "zoomLabel": {
+        "en": "Shanghai city center",
+        "ja": "上海市内",
+        "es": "Centro de Shanghái"
+      },
       "note": {
         "en": "Rainy nights at Yu Garden and the Bund, a quiet temple among skyscrapers, and a day of dinosaurs.",
         "ja": "雨の豫園と外灘の夜、高層ビルの中の静かな寺、そして恐竜の一日。",

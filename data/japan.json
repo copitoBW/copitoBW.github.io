@@ -8661,6 +8661,13 @@
     },
     {
       "prefecture": "kyoto",
+      "zoom": "261",
+      "zoomBox": [135.64, 34.95, 135.83, 35.06],
+      "zoomLabel": {
+        "en": "Kyoto city",
+        "ja": "京都市",
+        "es": "Ciudad de Kioto"
+      },
       "visits": [],
       "note": {
         "en": "I arrived late and escaped to Arashiyama: everything was dark and there wasn't a soul around. Really scary! The next morning, Kinkaku-ji: the Golden Pavilion and its reflection in the pond.",
@@ -8832,6 +8839,13 @@
     },
     {
       "prefecture": "osaka",
+      "zoom": "2710",
+      "zoomBox": [135.455, 34.635, 135.56, 34.72],
+      "zoomLabel": {
+        "en": "Osaka city",
+        "ja": "大阪市",
+        "es": "Ciudad de Osaka"
+      },
       "visits": [],
       "note": {
         "en": "Two days in Osaka: the castle, sunset and neon in Dōtonbori with okonomiyaki for dinner, takoyaki at Kuromon Market, Tsūtenkaku, and the Nipponbashi Street Festa, the city's biggest street cosplay festival.",

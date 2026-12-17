@@ -818,6 +818,9 @@ body[data-section="home"]::before { display: none; }
 .lm-glow { animation: lm-glow 2.8s infinite; }
 .lm-swing { animation: lm-swing 3s ease-in-out infinite; transform-origin: 50% 0; }
 .lm-tail { animation: lm-wag 1.1s ease-in-out infinite; transform-origin: 100% 100%; }
+@keyframes lm-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+.lm-sway { animation: lm-sway 3.5s ease-in-out infinite; transform-origin: 50% 100%; }
+.lm-claw { animation: lm-wag 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
 .lm-fin { animation: lm-fin 2.2s infinite; }
 .lm-breath { animation: lm-breath 4s infinite; transform-origin: 0 50%; }
 .lm-blinkeye { animation: lm-eyes 4s infinite; transform-origin: 50% 50%; }

@@ -337,6 +337,7 @@
   // `keep(lm)` filters, `open(lm)` returns the click action for one landmark.
   function addLandmarks(svg, slug, proj, W, H, keep, open) {
     const LM = window.Landmarks;
+    const shown = new Set();
     for (const lm of (LM && LM.LANDMARKS[slug]) || []) {
       if (keep && !keep(lm)) continue;
       const [x, y] = proj([lm.lon, lm.lat]);
@@ -346,7 +347,9 @@
       const g = LM.sticker(lm, ward ? `${loc(lm.name)} · ${muniName(ward)}` : loc(lm.name), open(lm));
       g.dataset.x = x; g.dataset.y = y; g.dataset.dx = lm.dx || 0; g.dataset.dy = lm.dy || 0; g.dataset.size = lm.size || 36;
       svg.append(g);
+      if (lm.spot) shown.add(lm.spot);
     }
+    return shown;
   }
 
   function regionMap(c, info, place) {
@@ -356,7 +359,11 @@
     const zoomKey = `${c.slug}/${info.slug}`;
     const zoomed = place.zoom && zoomState[zoomKey] !== "all";
     const zoomTo = zoomed && muni ? muni.filter((f) => f.id.startsWith(place.zoom)) : null;
-    const fitShape = zoomTo && zoomTo.length
+    // `zoomBox` ([west, south, east, north]) frames just the busy part of a big area (Kyoto city).
+    const zb = place.zoomBox;
+    const fitShape = zoomed && zb
+      ? { type: "MultiPoint", coordinates: [[zb[0], zb[1]], [zb[2], zb[3]]] }
+      : zoomTo && zoomTo.length
       ? { type: "FeatureCollection", features: zoomTo }
       : focusShape(c.features[info.code], spots);
     const proj = d3.geoMercator().fitExtent([[40, 40], [W - 40, H - 40]], fitShape);
@@ -419,7 +426,8 @@
       svg.append(pin);
     }
 
-    if (!place.zoom || zoomed) addLandmarks(svg, info.slug, proj, W, H, null, (lm) => {
+    // In the zoomed-out view of an area that has a close-up, only the "wide" landmarks (Great Wall) are shown.
+    const drawn = addLandmarks(svg, info.slug, proj, W, H, place.zoom && !zoomed ? (lm) => lm.wide : null, (lm) => {
       const g = groups && groups.find((x) => x.spots.some(({ s }) => s.id === lm.spot));
       if (g) return () => { location.hash = `#/trips/${c.slug}/${info.slug}/${g.key}`; };
       const i = spots.findIndex((s) => s.id === lm.spot);
@@ -437,6 +445,7 @@
     });
 
     if (!place.split) spots.forEach((s, i) => {
+      if (drawn.has(s.id)) return; // a landmark already stands on this spot
       const [x, y] = proj([s.lon, s.lat]);
       const g = svgEl("g", { class: "pin", tabindex: "0", role: "link", "aria-label": loc(s.name), "data-x": x, "data-y": y });
       g.append(svgEl("circle", { cx: x, cy: y, r: 11, "data-name": loc(s.name) }));
@@ -453,6 +462,7 @@
       const weight = g.spots.reduce((n, { s }) => n + spotPhotos(s).length, 0);
       return { x, y, name: g.name, weight, open: () => { location.hash = `#/trips/${c.slug}/${info.slug}/${g.key}`; } };
     }));
+    svg.querySelectorAll(".landmark").forEach((g) => svg.append(g)); // drawings above the dots
     enableZoom(svg, layer, W, H, `${c.slug}/${info.slug}`);
     // Labels can only be measured once the map is on the page (and again once the font loads).
     if (document.fonts) document.fonts.ready.then(() => placeLabels(svg, W, H));
