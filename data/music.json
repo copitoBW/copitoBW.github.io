@@ -18,54 +18,54 @@
     }
   ],
   "onRepeatPeriod": {
-    "from": "2026-11-24",
-    "to": "2026-12-07"
+    "from": "2026-12-04",
+    "to": "2026-12-17"
   },
   "onRepeat": [
     {
       "id": "repeat-1",
-      "title": "King For A Day",
-      "artist": "Pierce The Veil",
-      "plays": 13,
+      "title": "Feel It Still",
+      "artist": "Portugal. The Man",
+      "plays": 15,
       "youtubeUrl": "",
       "spotifyUrl": ""
     },
     {
       "id": "repeat-2",
-      "title": "I'm Not A Vampire",
-      "artist": "Falling In Reverse",
+      "title": "逆光 - replica -",
+      "artist": "Vaundy",
       "plays": 12,
       "youtubeUrl": "",
       "spotifyUrl": ""
     },
     {
       "id": "repeat-3",
-      "title": "Feel It Still",
-      "artist": "Portugal. The Man",
-      "plays": 11,
+      "title": "Burning Bridges",
+      "artist": "OneRepublic",
+      "plays": 12,
       "youtubeUrl": "",
       "spotifyUrl": ""
     },
     {
       "id": "repeat-4",
-      "title": "逆光 - replica -",
-      "artist": "Vaundy",
-      "plays": 10,
+      "title": "Rush",
+      "artist": "Troye Sivan",
+      "plays": 11,
       "youtubeUrl": "",
       "spotifyUrl": ""
     },
     {
       "id": "repeat-5",
-      "title": "New Romantics",
-      "artist": "Taylor Swift",
+      "title": "Illusion",
+      "artist": "Zedd",
       "plays": 9,
       "youtubeUrl": "",
       "spotifyUrl": ""
     },
     {
       "id": "repeat-6",
-      "title": "Burning Bridges",
-      "artist": "OneRepublic",
+      "title": "Summertime Sadness (Lana Del Rey Vs. Cedric Gervais)",
+      "artist": "Lana Del Rey",
       "plays": 9,
       "youtubeUrl": "",
       "spotifyUrl": ""
@@ -80,25 +80,25 @@
     },
     {
       "id": "repeat-8",
-      "title": "Lay All Your Love On Me",
-      "artist": "ABBA",
-      "plays": 8,
+      "title": "Out Of Control",
+      "artist": "Hoobastank",
+      "plays": 9,
       "youtubeUrl": "",
       "spotifyUrl": ""
     },
     {
       "id": "repeat-9",
-      "title": "Out Of Control",
-      "artist": "Hoobastank",
-      "plays": 8,
+      "title": "Do I Wanna Know?",
+      "artist": "Arctic Monkeys",
+      "plays": 9,
       "youtubeUrl": "",
       "spotifyUrl": ""
     },
     {
       "id": "repeat-10",
-      "title": "Hoy Quiero",
-      "artist": "Adammo",
-      "plays": 7,
+      "title": "King For A Day",
+      "artist": "Pierce The Veil",
+      "plays": 8,
       "youtubeUrl": "",
       "spotifyUrl": ""
     }
