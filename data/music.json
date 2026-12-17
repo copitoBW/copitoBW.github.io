@@ -145,20 +145,49 @@
         "ja": "オン・ザ・ロード",
         "es": "En la carretera"
       },
-      "note": {
-        "en": "I don't drive, so this is for when I'm the copilot.",
-        "ja": "運転はしないので、助手席で聴きたい曲。",
-        "es": "No manejo, así que esto es para cuando voy de copiloto."
-      },
       "tracks": [
         {
           "title": "Send Me on My Way",
           "artist": "Rusted Root"
+        },
+        {
+          "title": "No Roots",
+          "artist": "Alice Merton"
         }
       ],
       "spotifyUrl": "",
       "youtubeUrl": "",
       "embedUrl": ""
+    },
+    {
+      "id": "love-or-money",
+      "color": "plum",
+      "title": {
+        "en": "Love or Money",
+        "ja": "愛か、お金か",
+        "es": "Amor o dinero"
+      },
+      "spotifyUrl": "",
+      "youtubeUrl": "",
+      "embedUrl": "",
+      "tracks": [
+        {
+          "title": "Counting Stars",
+          "artist": "OneRepublic"
+        },
+        {
+          "title": "Cheap Thrills",
+          "artist": "Sia"
+        },
+        {
+          "title": "Can't Buy Me Love",
+          "artist": "The Beatles"
+        },
+        {
+          "title": "Price Tag",
+          "artist": "Jessie J"
+        }
+      ]
     }
   ]
 }
