@@ -333,6 +333,22 @@
   }
 
   // One region, with its neighbours faded, (for Japan) its cities/wards, and the place pins.
+  // Sticker icons for famous things (Tokyo Tower, Hachikō...), see landmarks.js.
+  // `keep(lm)` filters, `open(lm)` returns the click action for one landmark.
+  function addLandmarks(svg, slug, proj, W, H, keep, open) {
+    const LM = window.Landmarks;
+    for (const lm of (LM && LM.LANDMARKS[slug]) || []) {
+      if (keep && !keep(lm)) continue;
+      const [x, y] = proj([lm.lon, lm.lat]);
+      if (!(x > 20 && y > 40 && x < W - 20 && y < H - 4)) continue;
+      // "Tokyo Tower · Minato": the ward is what the map names, so say which one it is.
+      const ward = MUNI && MUNI.find((f) => d3.geoContains(f, [lm.lon, lm.lat]));
+      const g = LM.sticker(lm, ward ? `${loc(lm.name)} · ${muniName(ward)}` : loc(lm.name), open(lm));
+      g.dataset.x = x; g.dataset.y = y; g.dataset.dx = lm.dx || 0; g.dataset.dy = lm.dy || 0; g.dataset.size = lm.size || 36;
+      svg.append(g);
+    }
+  }
+
   function regionMap(c, info, place) {
     const W = 600, H = 520;
     const spots = place.spots || [];
@@ -403,6 +419,13 @@
       svg.append(pin);
     }
 
+    if (!place.zoom || zoomed) addLandmarks(svg, info.slug, proj, W, H, null, (lm) => {
+      const g = groups && groups.find((x) => x.spots.some(({ s }) => s.id === lm.spot));
+      if (g) return () => { location.hash = `#/trips/${c.slug}/${info.slug}/${g.key}`; };
+      const i = spots.findIndex((s) => s.id === lm.spot);
+      return i < 0 ? null : () => document.getElementById(`spot-${i}`)?.scrollIntoView({ behavior: "smooth" });
+    });
+
     nexts.forEach((s) => {
       const [x, y] = proj([s.lon, s.lat]);
       const g = svgEl("g", { class: "pin next-pin", "data-x": x, "data-y": y });
@@ -446,9 +469,28 @@
     const st = zoomView[key] || (zoomView[key] = { k: 1, x: 0, y: 0 });
     const pins = [...svg.querySelectorAll(".pin")];
     const names = [...svg.querySelectorAll(".map-label")];
+    const marks = [...svg.querySelectorAll(".landmark")];
     let raf = 0;
+    // Landmark drawings stand on their spot, nudged aside where two would overlap (a thin
+    // line still points to the real place). They grow a little as you zoom in, up to 2.4x.
+    const placeMarks = () => {
+      const width = svg.getBoundingClientRect().width;
+      if (!width) return;
+      const unit = (W / width) * (width > 480 ? 1 : 0.85);
+      const grow = Math.min(2.4, 1 + 0.4 * (st.k - 1));
+      for (const m of marks) {
+        const x = st.x + st.k * +m.dataset.x, y = st.y + st.k * +m.dataset.y;
+        const f = (+m.dataset.size / 48) * unit * grow;
+        const dx = +m.dataset.dx * unit, dy = +m.dataset.dy * unit;
+        m.setAttribute("transform", `translate(${x} ${y})`);
+        m.querySelector(".lm-body").setAttribute("transform", `translate(${dx} ${dy}) scale(${f}) translate(-24 -48)`);
+        const lead = m.querySelector(".lm-lead");
+        lead.setAttribute("x2", dx); lead.setAttribute("y2", dy);
+        m.dataset.cx = x + dx; m.dataset.cy = y + dy - 24 * f; m.dataset.r = 20 * f;
+      }
+    };
     // Names keep their on-screen size, so re-place them when the map is resized.
-    if (window.ResizeObserver) new ResizeObserver(() => placeLabels(svg, W, H)).observe(svg);
+    if (window.ResizeObserver) new ResizeObserver(() => { placeMarks(); placeLabels(svg, W, H); }).observe(svg);
     const apply = () => {
       st.k = Math.min(MAX_ZOOM, Math.max(1, st.k));
       st.x = Math.min(0, Math.max(W - W * st.k, st.x));
@@ -462,6 +504,7 @@
       for (const n of names) {
         n.setAttribute("x", st.x + st.k * +n.dataset.x); n.setAttribute("y", st.y + st.k * +n.dataset.y);
       }
+      placeMarks();
       svg.classList.toggle("zoomed", st.k > 1);
       svg.style.touchAction = st.k > 1 ? "none" : "pan-y";
       cancelAnimationFrame(raf);
@@ -553,6 +596,10 @@
       return { x: +c.getAttribute("cx"), y: +c.getAttribute("cy"), r: 13 };
     });
     const placed = [];
+    for (const m of svg.querySelectorAll(".landmark")) {
+      const r = +m.dataset.r + 2, cx = +m.dataset.cx, cy = +m.dataset.cy;
+      if (isFinite(cx) && isFinite(cy)) placed.push({ x: cx - r, y: cy - r, w: 2 * r, h: 2 * r });
+    }
     const clash = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
     pins.forEach((g, i) => {
       const text = g.querySelector("text");
@@ -974,6 +1021,10 @@
       layer.append(svgEl("path", { d: path(f), class: "muni" + (mine ? " visited" : " area-context"), "data-name": muniName(f) }));
     }
     if (g.shape) layer.append(svgEl("path", { d: path(g.shape), class: "muni visited custom-area", "data-name": g.name }));
+    addLandmarks(svg, info.slug, proj, W, H, (lm) => g.spots.some(({ s }) => s.id === lm.spot), (lm) => {
+      const hit = g.spots.find(({ s }) => s.id === lm.spot);
+      return () => document.getElementById(`spot-${hit.i}`)?.scrollIntoView({ behavior: "smooth" });
+    });
     g.spots.forEach(({ s, i }) => {
       const [x, y] = proj([s.lon, s.lat]);
       const pin = svgEl("g", { class: "pin", tabindex: "0", role: "link", "aria-label": loc(s.name), "data-x": x, "data-y": y });
@@ -1109,7 +1160,7 @@
     if (!c.features) { loadMap(c); return [back, loading()]; }
     if (c.municipalities && !MUNI) loadMuni();
 
-    const mapCard = h("div", { class: "map-card" });
+    const mapCard = h("div", { class: "map-card" + (window.Landmarks && window.Landmarks.LANDMARKS[slug] ? " big" : "") });
     if (place.zoom) {
       const key = `${c.slug}/${slug}`;
       const cur = zoomState[key] === "all" ? "all" : "zoom";

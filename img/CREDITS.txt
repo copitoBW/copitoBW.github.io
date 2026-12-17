@@ -1,0 +1,5 @@
+panda.svg
+  Noto Emoji "panda face" (U+1F43C), Google. Licensed under the Apache License 2.0
+  https://www.apache.org/licenses/LICENSE-2.0
+  Source: https://commons.wikimedia.org/wiki/File:Noto_Emoji_Oreo_1f43c.svg
+  Change: added a viewBox attribute.
